@@ -329,75 +329,7 @@
   }
 
   /* ========================================================================
-     4. Hero Interactive Studio Stage (Mini Storefront + Website + Security)
-     ======================================================================== */
-  function initHeroStage() {
-    const tabs = Array.from(document.querySelectorAll('.stage-tab[data-stage-target]'));
-    const panels = Array.from(document.querySelectorAll('.stage-panel'));
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const targetId = tab.getAttribute('data-stage-target');
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        panels.forEach((panel) => {
-          panel.classList.toggle('is-active', panel.id === targetId);
-        });
-      });
-    });
-
-    // Interactive product variant swatches & bounded cart counter
-    const variantCatalog = Object.create(null);
-    variantCatalog.sky = { title: 'Cirrus Carry Pack — Sky', price: 'R1,480', artClass: '' };
-    variantCatalog.slate = { title: 'Cirrus Carry Pack — Slate', price: 'R1,560', artClass: 'variant-slate' };
-    variantCatalog.sand = { title: 'Cirrus Carry Pack — Sand', price: 'R1,520', artClass: 'variant-sand' };
-
-    const swatches = Array.from(document.querySelectorAll('.swatch-btn[data-variant]'));
-    const artEl = document.getElementById('demo-product-art');
-    const titleEl = document.getElementById('demo-product-title');
-    const priceEl = document.getElementById('demo-product-price');
-    const addCartBtn = document.getElementById('demo-add-cart-btn');
-    const cartCountEl = document.getElementById('demo-cart-count');
-    const cartPillEl = document.getElementById('demo-cart-pill');
-
-    let cartCount = 0;
-    const MAX_DEMO_CART = 20;
-
-    swatches.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-variant');
-        const item = key && Object.prototype.hasOwnProperty.call(variantCatalog, key) ? variantCatalog[key] : null;
-        if (!item) return;
-
-        swatches.forEach((s) => s.classList.toggle('is-selected', s === btn));
-        if (titleEl) titleEl.textContent = item.title;
-        if (priceEl) priceEl.textContent = item.price;
-        if (artEl) {
-          artEl.classList.remove('variant-slate', 'variant-sand');
-          if (item.artClass) artEl.classList.add(item.artClass);
-        }
-      });
-    });
-
-    if (addCartBtn && cartCountEl && cartPillEl) {
-      addCartBtn.addEventListener('click', () => {
-        if (cartCount < MAX_DEMO_CART) {
-          cartCount += 1;
-          cartCountEl.textContent = String(cartCount);
-          cartPillEl.classList.add('is-popping');
-          window.setTimeout(() => cartPillEl.classList.remove('is-popping'), 220);
-        } else {
-          addCartBtn.textContent = 'Demo Limit (20)';
-        }
-      });
-    }
-  }
-
-  /* ========================================================================
-     5. Interactive Scope & Build Estimator
+     4. Interactive Scope & Build Estimator
      ======================================================================== */
   function initScopeEstimator() {
     const typeMeta = Object.create(null);
@@ -947,7 +879,6 @@
       recordAudit('BOOT_OK', 'Strict CSP & zero-dependency runtime ready');
       initCloudCanvas();
       initNavigationAndMotion();
-      initHeroStage();
       initScopeEstimator();
       initSecurityExplorer();
       initContactForm();

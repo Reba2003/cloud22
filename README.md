@@ -18,7 +18,6 @@ Clients can submit project briefs directly on the website or via the standalone 
 ## Key Features
 
 - **Volumetric Animated Cloud Presence**: Multi-layer HTML5 `<canvas>` cloud engine with pointer & scroll parallax, SVG cloud-bank dividers, automatic pause when hidden, and `prefers-reduced-motion` support.
-- **Interactive Hero Showcase**: Live e-commerce storefront demo (ZAR variants + bounded cart), law firm & service entity overview, and security boundary snapshot.
 - **Interactive Scope Planner**: Configure website type (E-Commerce, Law Firm, Service Entity, Redesign & Hardening), scale, and modules with transparent pricing and **1 Week** estimated delivery.
 - **Security-First Architecture**: Interactive `SOURCE → TRANSFORMATION → TRUST BOUNDARY → SINK` visualizer, OWASP Top 10:2025 / ASVS / API Security Top 10 / MITRE ATT&CK / 8 Assessment Modes explorer, and live Security Posture inspector drawer.
 
