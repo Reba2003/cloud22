@@ -297,75 +297,219 @@
         </div>
       </section>
 
-      <!-- Selected Work Showcase -->
+      <!-- Selected Work Interactive Website Slideshow -->
       <section class="section work-section" id="work" aria-labelledby="work-heading">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-eyebrow">Selected Craft</span>
-            <h2 class="section-title" id="work-heading">Websites tailored for <em>every</em> kind of business.</h2>
-            <p class="section-lead">Representative architecture patterns Cloud code 22 delivers for e-commerce stores, law firms, and professional service entities.</p>
+          <div class="work-top-bar reveal">
+            <div class="section-header">
+              <span class="section-eyebrow">Selected Work — Live Website Examples</span>
+              <h2 class="section-title" id="work-heading">Mock websites built for <em>every</em> kind of business.</h2>
+              <p class="section-lead">Browse our live website examples across e-commerce, law firms, and service entities—or launch any full interactive mock site directly.</p>
+            </div>
+            <div class="slideshow-controls" aria-label="Website slideshow controls">
+              <button type="button" class="slide-arrow" id="work-prev-btn" aria-label="Previous mock website">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <span class="slide-counter" id="work-slide-counter" aria-live="polite">1 / 3</span>
+              <button type="button" class="slide-arrow" id="work-next-btn" aria-label="Next mock website">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
           </div>
 
-          <div class="work-grid">
-            <article class="work-card reveal">
-              <div class="work-preview work-preview-commerce" aria-hidden="true">
-                <div class="work-mock-frame">
-                  <div class="work-mock-bar">
-                    <span>VELOURA BOTANICALS</span>
-                    <span>Cart (2)</span>
-                  </div>
-                  <div class="work-mock-lines">
-                    <span></span><span></span><span></span>
-                  </div>
-                </div>
+          <!-- Realistic Browser Slideshow Stage -->
+          <div class="work-browser reveal" id="work-slideshow" aria-roledescription="carousel" aria-label="Cloud code 22 mock website examples">
+            <div class="browser-chrome">
+              <div class="browser-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
               </div>
-              <div class="work-body">
-                <span class="work-cat">E-Commerce Website</span>
-                <h3>Online Retail &amp; Wellness Storefront</h3>
-                <p>Sub-second catalog browsing, ZAR checkout flows, and atomic stock checks built to stay rock-solid during seasonal launches.</p>
-                <div class="work-stat">R1,500 – R2,000 · 1-week delivery</div>
+              <div class="browser-url-bar" aria-live="polite">
+                <svg class="browser-lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span id="browser-url-text">https://velourabotanicals.co.za</span>
               </div>
-            </article>
+              <a href="demos/veloura.html" class="btn btn-primary btn-sm" id="browser-launch-btn">Open Full Website ↗</a>
+            </div>
 
-            <article class="work-card reveal reveal-delay-1">
-              <div class="work-preview work-preview-saas" aria-hidden="true">
-                <div class="work-mock-frame">
-                  <div class="work-mock-bar">
-                    <span>NDEBELE &amp; PARTNERS LAW</span>
-                    <span>Consult</span>
+            <div class="work-slides">
+              <!-- Slide 1: Veloura Botanicals (E-Commerce Website) -->
+              <div class="work-slide is-active" data-slide-index="0" data-url="https://velourabotanicals.co.za" data-demo="demos/veloura.html" aria-label="Mock E-Commerce Website: Veloura Botanicals">
+                <div class="mock-site mock-veloura">
+                  <div class="mock-site-nav">
+                    <span class="mock-veloura-logo">VELOURA BOTANICALS</span>
+                    <div class="mock-nav-links" aria-hidden="true">
+                      <span>Shop All</span><span>Serums</span><span>Cleansers</span><span>Rituals</span>
+                    </div>
+                    <span class="mock-veloura-bag" id="mock-veloura-bag">Bag (<span id="mock-veloura-count">2</span>)</span>
                   </div>
-                  <div class="work-mock-lines">
-                    <span></span><span></span><span></span>
+                  <div class="mock-site-hero">
+                    <div>
+                      <span class="mock-veloura-eyebrow">Cape Town Botanical Skincare</span>
+                      <h3>Pure botanicals, formulated for luminous skin.</h3>
+                      <p>Cold-pressed Marula, Rooibos, and Kalahari melon extracts bottled in small batches with fast nationwide courier delivery.</p>
+                      <a href="demos/veloura.html" class="mock-cta-pill">Explore Storefront</a>
+                    </div>
+                    <div class="mock-veloura-feature">
+                      <small>Bestseller · 50ml Dropper</small>
+                      <strong>Marula Radiance Elixir</strong>
+                      <span>Cold-pressed botanical oil rich in antioxidants &amp; omega-9.</span>
+                      <strong>R420</strong>
+                    </div>
+                  </div>
+                  <div class="mock-site-strip">
+                    <div class="mock-veloura-product">
+                      <div class="mock-veloura-swatch mv-s1">SERUM</div>
+                      <h4>Marula Glow Serum</h4>
+                      <div class="mock-veloura-buy">
+                        <strong>R420</strong>
+                        <button type="button" class="mock-veloura-add" data-mock-add="1">+ Add</button>
+                      </div>
+                    </div>
+                    <div class="mock-veloura-product">
+                      <div class="mock-veloura-swatch mv-s2">CLEANSER</div>
+                      <h4>Rooibos Calm Cleanser</h4>
+                      <div class="mock-veloura-buy">
+                        <strong>R295</strong>
+                        <button type="button" class="mock-veloura-add" data-mock-add="1">+ Add</button>
+                      </div>
+                    </div>
+                    <div class="mock-veloura-product">
+                      <div class="mock-veloura-swatch mv-s3">MOISTURISER</div>
+                      <h4>Kalahari Hydra Cream</h4>
+                      <div class="mock-veloura-buy">
+                        <strong>R380</strong>
+                        <button type="button" class="mock-veloura-add" data-mock-add="1">+ Add</button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div class="work-body">
-                <span class="work-cat">Law Firm Website</span>
-                <h3>Corporate &amp; Litigation Legal Practice</h3>
-                <p>Refined practice area directories, partner profiles, and confidential client consultation intake built with strict security controls.</p>
-                <div class="work-stat">Zero critical findings in AppSec audit</div>
-              </div>
-            </article>
 
-            <article class="work-card reveal reveal-delay-2">
-              <div class="work-preview work-preview-editorial" aria-hidden="true">
-                <div class="work-mock-frame">
-                  <div class="work-mock-bar">
-                    <span>MERIDIAN ADVISORY</span>
-                    <span>Services</span>
+              <!-- Slide 2: Ndebele & Partners Attorneys (Law Firm Website) -->
+              <div class="work-slide" data-slide-index="1" data-url="https://ndebelelaw.co.za" data-demo="demos/ndebele-law.html" aria-label="Mock Law Firm Website: Ndebele and Partners Attorneys">
+                <div class="mock-site mock-law">
+                  <div class="mock-site-nav">
+                    <span class="mock-law-logo">NDEBELE <span>&amp;</span> PARTNERS</span>
+                    <div class="mock-nav-links" aria-hidden="true">
+                      <span>Practice Areas</span><span>Senior Partners</span><span>Insights</span>
+                    </div>
+                    <span class="mock-law-btn">Book Consultation</span>
                   </div>
-                  <div class="work-mock-lines">
-                    <span></span><span></span><span></span>
+                  <div class="mock-site-hero">
+                    <div>
+                      <span class="mock-law-eyebrow">Attorneys · Conveyancers · Notaries · Sandton &amp; Pretoria</span>
+                      <h3>Decisive legal counsel for commercial &amp; constitutional matters.</h3>
+                      <p>Representing enterprises, institutions, and private clients across South Africa with precision, discretion, and partner-led advocacy.</p>
+                      <a href="demos/ndebele-law.html" class="mock-cta-pill">Request Consultation</a>
+                    </div>
+                    <div class="mock-law-cred">
+                      <div><strong>LPC Registered Practice</strong><span>Admitted attorneys of the High Court of South Africa.</span></div>
+                      <div><strong>POPIA-Conscious Intake</strong><span>Confidential client enquiries with strict security controls.</span></div>
+                      <div><strong>24-Hour Partner Review</strong><span>Direct callback from a senior practice director.</span></div>
+                    </div>
+                  </div>
+                  <div class="mock-site-strip">
+                    <div class="mock-law-practice">
+                      <h4>Corporate &amp; Commercial</h4>
+                      <p>Shareholder agreements, M&amp;A transactions, B-BBEE structuring, and governance advisory.</p>
+                    </div>
+                    <div class="mock-law-practice">
+                      <h4>Commercial Litigation</h4>
+                      <p>High Court dispute resolution, arbitrations, urgent interdicts, and contractual recovery.</p>
+                    </div>
+                    <div class="mock-law-practice">
+                      <h4>Property &amp; Conveyancing</h4>
+                      <p>Commercial developments, residential transfers, bond registrations, and notarial leases.</p>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div class="work-body">
-                <span class="work-cat">Service Entity Website</span>
-                <h3>Consulting, Accounting &amp; Service Hub</h3>
-                <p>Clear service breakdowns, interactive inquiry flows, smooth motion choreography, and semantic SEO built for high-trust client conversion.</p>
-                <div class="work-stat">0.8s Largest Contentful Paint</div>
+
+              <!-- Slide 3: Meridian Advisory (Service Entity Website) -->
+              <div class="work-slide" data-slide-index="2" data-url="https://meridianadvisory.co.za" data-demo="demos/meridian-advisory.html" aria-label="Mock Service Entity Website: Meridian Advisory">
+                <div class="mock-site mock-meridian">
+                  <div class="mock-site-nav">
+                    <span class="mock-meridian-logo">MERIDIAN ADVISORY</span>
+                    <div class="mock-nav-links" aria-hidden="true">
+                      <span>CFO Advisory</span><span>Tax &amp; SARS</span><span>Cloud Payroll</span>
+                    </div>
+                    <span class="mock-meridian-btn">Book Discovery Call</span>
+                  </div>
+                  <div class="mock-site-hero">
+                    <div>
+                      <span class="mock-meridian-eyebrow">Chartered Accounting · Tax · Growth Advisory</span>
+                      <h3>Financial clarity for growing South African businesses.</h3>
+                      <p>Partnering with SMEs, healthcare practices, and logistics entities for cloud accounting, SARS compliance, and strategic CFO guidance.</p>
+                      <a href="demos/meridian-advisory.html" class="mock-cta-pill">Explore Services</a>
+                    </div>
+                    <div class="mock-meridian-kpis">
+                      <div class="mock-meridian-kpi"><strong>180+</strong><span>Active SA Clients</span></div>
+                      <div class="mock-meridian-kpi"><strong>99.4%</strong><span>On-Time SARS Filings</span></div>
+                      <div class="mock-meridian-kpi"><strong>15 Yrs</strong><span>Advisory Experience</span></div>
+                      <div class="mock-meridian-kpi"><strong>100%</strong><span>Cloud Accounting</span></div>
+                    </div>
+                  </div>
+                  <div class="mock-site-strip">
+                    <div class="mock-meridian-svc">
+                      <span class="mock-meridian-tag">STRATEGY</span>
+                      <h4>Fractional CFO &amp; Growth</h4>
+                      <p>Monthly management packs, cash-flow modelling, and quarterly board reviews.</p>
+                    </div>
+                    <div class="mock-meridian-svc">
+                      <span class="mock-meridian-tag">COMPLIANCE</span>
+                      <h4>Tax &amp; SARS Submissions</h4>
+                      <p>Provisional tax, VAT reconciliations, and proactive tax structuring.</p>
+                    </div>
+                    <div class="mock-meridian-svc">
+                      <span class="mock-meridian-tag">OPERATIONS</span>
+                      <h4>Cloud Bookkeeping &amp; Payroll</h4>
+                      <p>Automated daily reconciliations, payslips, EMP201/EMP501 filings, and audit trails.</p>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </article>
+            </div>
+          </div>
+
+          <!-- Clickable 3-Project Slide Selector Strip -->
+          <div class="work-grid reveal" role="tablist" aria-label="Choose mock website example">
+            <button type="button" class="work-card is-active" role="tab" aria-selected="true" data-work-select="0" id="work-select-0">
+              <div>
+                <span class="work-cat">01 · E-Commerce Website</span>
+                <h3>Veloura Botanicals Storefront</h3>
+                <p>Online retail shop with ZAR product catalog, interactive shopping bag, and fast mobile checkout.</p>
+              </div>
+              <div class="work-stat">
+                <span>R1,500 – R2,000 · 1 week</span>
+                <span class="work-stat-cue">View Slide →</span>
+              </div>
+            </button>
+
+            <button type="button" class="work-card" role="tab" aria-selected="false" data-work-select="1" id="work-select-1">
+              <div>
+                <span class="work-cat">02 · Law Firm Website</span>
+                <h3>Ndebele &amp; Partners Attorneys</h3>
+                <p>Corporate &amp; litigation legal practice featuring practice areas, partner profiles, and POPIA-conscious intake.</p>
+              </div>
+              <div class="work-stat">
+                <span>Negotiable · 1 week</span>
+                <span class="work-stat-cue">View Slide →</span>
+              </div>
+            </button>
+
+            <button type="button" class="work-card" role="tab" aria-selected="false" data-work-select="2" id="work-select-2">
+              <div>
+                <span class="work-cat">03 · Service Entity Website</span>
+                <h3>Meridian Advisory Hub</h3>
+                <p>Consulting, accounting, and tax service entity showcase with KPI highlights and discovery booking.</p>
+              </div>
+              <div class="work-stat">
+                <span>Negotiable · 1 week</span>
+                <span class="work-stat-cue">View Slide →</span>
+              </div>
+            </button>
           </div>
         </div>
       </section>

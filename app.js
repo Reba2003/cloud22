@@ -297,6 +297,15 @@
       });
     }
 
+    // Immediately reveal hash-targeted section when arriving via anchor link (e.g., #work)
+    if (window.location.hash && window.location.hash.length > 1) {
+      const targetId = window.location.hash.slice(1);
+      const hashTarget = document.getElementById(targetId);
+      if (hashTarget) {
+        hashTarget.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      }
+    }
+
     // Active nav highlight & staggered reveal
     if ('IntersectionObserver' in window) {
       const revealEls = document.querySelectorAll('.reveal:not(.is-visible)');
@@ -872,6 +881,115 @@
   }
 
   /* ========================================================================
+     8. Interactive Mock Website Slideshow (Selected Work)
+     ======================================================================== */
+  function initWorkSlideshow() {
+    const slides = Array.from(document.querySelectorAll('.work-slide[data-slide-index]'));
+    const cards = Array.from(document.querySelectorAll('.work-card[data-work-select]'));
+    const prevBtn = document.getElementById('work-prev-btn');
+    const nextBtn = document.getElementById('work-next-btn');
+    const counterEl = document.getElementById('work-slide-counter');
+    const urlTextEl = document.getElementById('browser-url-text');
+    const launchBtn = document.getElementById('browser-launch-btn');
+    const stageEl = document.getElementById('work-slideshow');
+
+    if (slides.length === 0) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeIdx = 0;
+    let timerId = null;
+    let isPaused = false;
+
+    function goToSlide(index) {
+      activeIdx = ((index % slides.length) + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === activeIdx);
+      });
+      cards.forEach((card, i) => {
+        const active = i === activeIdx;
+        card.classList.toggle('is-active', active);
+        card.setAttribute('aria-selected', String(active));
+      });
+      const current = slides[activeIdx];
+      if (counterEl) {
+        counterEl.textContent = `${activeIdx + 1} / ${slides.length}`;
+      }
+      if (urlTextEl && current) {
+        urlTextEl.textContent = current.getAttribute('data-url') || '';
+      }
+      if (launchBtn && current) {
+        const demoHref = current.getAttribute('data-demo');
+        if (demoHref) {
+          launchBtn.setAttribute('href', demoHref);
+        }
+      }
+    }
+
+    function stopAuto() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startAuto() {
+      if (prefersReducedMotion || isPaused) return;
+      stopAuto();
+      timerId = window.setInterval(() => {
+        if (!document.hidden && !isPaused) {
+          goToSlide(activeIdx + 1);
+        }
+      }, 6500);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        goToSlide(activeIdx - 1);
+        startAuto();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        goToSlide(activeIdx + 1);
+        startAuto();
+      });
+    }
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const idx = Number.parseInt(card.getAttribute('data-work-select') || '0', 10);
+        if (!Number.isNaN(idx)) {
+          goToSlide(idx);
+          startAuto();
+        }
+      });
+    });
+
+    if (stageEl) {
+      stageEl.addEventListener('mouseenter', () => { isPaused = true; });
+      stageEl.addEventListener('mouseleave', () => { isPaused = false; startAuto(); });
+      stageEl.addEventListener('focusin', () => { isPaused = true; });
+      stageEl.addEventListener('focusout', () => { isPaused = false; startAuto(); });
+    }
+
+    // Interactive mini bag inside Veloura Botanicals slide
+    const mockBagCount = document.getElementById('mock-veloura-count');
+    let velouraItems = 2;
+    document.querySelectorAll('.mock-veloura-add[data-mock-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (velouraItems < 20) {
+          velouraItems += 1;
+          if (mockBagCount) mockBagCount.textContent = String(velouraItems);
+          btn.textContent = 'Added ✓';
+          window.setTimeout(() => { btn.textContent = '+ Add'; }, 900);
+        }
+      });
+    });
+
+    goToSlide(0);
+    startAuto();
+  }
+
+  /* ========================================================================
      Bootstrap
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
@@ -880,6 +998,7 @@
       initCloudCanvas();
       initNavigationAndMotion();
       initScopeEstimator();
+      initWorkSlideshow();
       initSecurityExplorer();
       initContactForm();
       initSecurityDrawer();

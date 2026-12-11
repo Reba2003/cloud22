@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Veloura Botanicals — E-Commerce Demo by Cloud Code 22</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b3127'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff' font-size='16' font-family='Georgia,serif'%3EV%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --sage-900: #1b3127;
+      --sage-700: #2f5242;
+      --sage-100: #e7f0eb;
+      --sand-200: #efe6d8;
+      --ink: #1b241f;
+      --muted: #5b6961;
+      --border: rgba(27, 49, 39, 0.11);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .demo-banner {
+      background: #0f1b2b; color: #e2ecf6; padding: 10px 20px; font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .demo-banner a { color: #56ccf2; font-weight: 600; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(250, 247, 242, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; }
+    .logo { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.04em; color: var(--sage-900); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--sage-900); }
+    .cart-btn {
+      border: 0; background: var(--sage-900); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    }
+    .hero {
+      padding: 64px 0 56px;
+      background: radial-gradient(circle at 80% 25%, #e2ece6 0%, transparent 55%), linear-gradient(180deg, #f5efe4 0%, var(--bg) 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-700); }
+    h1 { font-family: var(--font-serif); font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.08; margin: 12px 0 18px; color: var(--sage-900); font-weight: 600; }
+    .hero p { color: var(--muted); max-width: 500px; margin: 0 0 26px; font-size: 1.02rem; }
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: 0.92rem; background: var(--sage-900); color: #fff; border: 0; cursor: pointer; }
+    .hero-visual {
+      border-radius: 24px; padding: 32px; background: linear-gradient(155deg, #213d30, #3a6350); color: #f4f7f5;
+      box-shadow: 0 24px 48px -18px rgba(27, 49, 39, 0.35);
+    }
+    .bottle-card {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px;
+      padding: 24px; display: grid; gap: 10px;
+    }
+    .bottle-card strong { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; }
+    .bottle-card span { font-size: 0.86rem; color: #cfe2d8; }
+    .catalog { padding: 56px 0 72px; }
+    .cat-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .cat-top h2 { font-family: var(--font-serif); font-size: 1.9rem; margin: 0; color: var(--sage-900); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.is-active { background: var(--sage-900); color: #fff; border-color: var(--sage-900); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -14px rgba(27,49,39,0.16); }
+    .card-art { height: 170px; display: grid; place-items: center; position: relative; }
+    .art-1 { background: linear-gradient(145deg, #e5efe8, #f7efe2); }
+    .art-2 { background: linear-gradient(145deg, #f3e4d4, #faf5ee); }
+    .art-3 { background: linear-gradient(145deg, #dce9e2, #edf4f0); }
+    .art-4 { background: linear-gradient(145deg, #ece7da, #f6f2ea); }
+    .art-5 { background: linear-gradient(145deg, #d7e5dc, #eef4f0); }
+    .art-6 { background: linear-gradient(145deg, #f1e6db, #f9f3eb); }
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .card-cat { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage-700); }
+    .card h3 { margin: 6px 0 8px; font-size: 1.08rem; color: var(--sage-900); }
+    .card p { margin: 0 0 18px; font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+    .price { font-weight: 700; font-size: 1.04rem; color: var(--sage-900); }
+    .add-btn { border: 0; background: var(--sage-100); color: var(--sage-900); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .add-btn:hover { background: var(--sage-900); color: #fff; }
+    .drawer-bg { position: fixed; inset: 0; background: rgba(15, 25, 20, 0.5); display: none; justify-content: flex-end; z-index: 40; }
+    .drawer-bg.is-open { display: flex; }
+    .drawer { width: min(380px, 100%); background: var(--surface); height: 100%; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    .drawer-items { flex: 1; overflow-y: auto; display: grid; gap: 10px; align-content: start; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 0.88rem; }
+    .checkout-note { font-size: 0.78rem; color: var(--sage-700); background: var(--sage-100); padding: 10px 12px; border-radius: 10px; }
+    footer { background: var(--sage-900); color: #cfe2d8; padding: 36px 0; font-size: 0.86rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    @media (max-width: 820px) { .hero-grid, .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span><strong>Cloud Code 22 Mock E-Commerce Website</strong> — Example storefront (R1,500 – R2,000 · 1-Week Delivery)</span>
+    <a href="../index.html#work">← Back to Cloud Code 22</a>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="logo">VELOURA BOTANICALS</a>
+      <nav class="nav-links" aria-label="Store navigation">
+        <a href="#shop">Shop All</a>
+        <a href="#shop">Serums</a>
+        <a href="#shop">Cleansers</a>
+        <a href="#shop">Ritual Kits</a>
+      </nav>
+      <button type="button" class="cart-btn" id="open-cart-btn">Bag (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Cape Town Botanical Skincare</span>
+        <h1>Pure botanicals, formulated for luminous skin.</h1>
+        <p>Cold-pressed Marula, Rooibos, and Kalahari melon extracts bottled in small batches with fast nationwide delivery across South Africa.</p>
+        <a href="#shop" class="btn">Shop Collection</a>
+      </div>
+      <div class="hero-visual">
+        <div class="bottle-card">
+          <span>Bestseller · 50ml Glass Dropper</span>
+          <strong>Marula Radiance Elixir</strong>
+          <span>Cold-pressed botanical oil rich in antioxidants &amp; omega-9.</span>
+          <strong>R420</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="catalog" id="shop">
+    <div class="wrap">
+      <div class="cat-top">
+        <h2>Shop Collection</h2>
+        <div class="filters" role="group" aria-label="Filter products">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="serum">Serums</button>
+          <button type="button" class="filter-btn" data-filter="cleanser">Cleansers</button>
+          <button type="button" class="filter-btn" data-filter="moisturiser">Moisturisers</button>
+        </div>
+      </div>
+      <div class="grid" id="product-grid"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Veloura Botanicals · Mock E-Commerce Storefront</span>
+      <span>Built by Cloud Code 22 · Tokenized ZAR Checkout Ready</span>
+    </div>
+  </footer>
+
+  <div class="drawer-bg" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag">
+    <div class="drawer">
+      <div class="drawer-head">
+        <strong>Your Shopping Bag</strong>
+        <button type="button" class="filter-btn" id="close-cart-btn">Close</button>
+      </div>
+      <div class="drawer-items" id="cart-items"></div>
+      <div class="checkout-note">Free South African courier delivery on orders over R750. Server-verified ZAR checkout.</div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;">
+        <span>Estimated Total</span>
+        <span id="cart-total">R0</span>
+      </div>
+      <button type="button" class="btn" id="demo-checkout-btn">Proceed to Secure Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const products = [
+        { id: 'marula', name: 'Marula Glow Serum', cat: 'serum', price: 420, art: 'art-1', desc: 'Cold-pressed Marula & vitamin C serum for overnight radiance.' },
+        { id: 'rooibos', name: 'Rooibos Calm Cleanser', cat: 'cleanser', price: 295, art: 'art-2', desc: 'Gentle pH-balanced gel cleanser infused with organic Cederberg Rooibos.' },
+        { id: 'kalahari', name: 'Kalahari Hydra Cream', cat: 'moisturiser', price: 380, art: 'art-3', desc: 'Lightweight daily barrier cream with melon seed oil & squalane.' },
+        { id: 'buchu', name: 'Buchu Clarifying Drops', cat: 'serum', price: 390, art: 'art-4', desc: 'Balancing botanical drops to calm blemishes and refine texture.' },
+        { id: 'baobab', name: 'Baobab Velvet Balm', cat: 'moisturiser', price: 350, art: 'art-5', desc: 'Deeply restorative night balm for dry, wind-exposed skin.' },
+        { id: 'aloe', name: 'Aloe Mist Toner', cat: 'cleanser', price: 240, art: 'art-6', desc: 'Refreshing Cape Aloe hydration mist for instant mid-day glow.' }
+      ];
+      const cart = [];
+      let activeFilter = 'all';
+      const grid = document.getElementById('product-grid');
+      const countEl = document.getElementById('cart-count');
+      const itemsEl = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const drawer = document.getElementById('cart-drawer');
+      const checkoutBtn = document.getElementById('demo-checkout-btn');
+
+      function clearNode(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+      function renderProducts() {
+        clearNode(grid);
+        products.filter((p) => activeFilter === 'all' || p.cat === activeFilter).forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          const art = document.createElement('div');
+          art.className = `card-art ${p.art}`;
+          art.textContent = p.cat.toUpperCase();
+          const body = document.createElement('div');
+          body.className = 'card-body';
+          const cat = document.createElement('span');
+          cat.className = 'card-cat';
+          cat.textContent = p.cat;
+          const h3 = document.createElement('h3');
+          h3.textContent = p.name;
+          const desc = document.createElement('p');
+          desc.textContent = p.desc;
+          const foot = document.createElement('div');
+          foot.className = 'card-foot';
+          const price = document.createElement('span');
+          price.className = 'price';
+          price.textContent = `R${p.price}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'add-btn';
+          btn.textContent = 'Add to Bag';
+          btn.addEventListener('click', () => {
+            if (cart.length < 25) {
+              cart.push(p);
+              updateCart();
+            }
+          });
+          foot.append(price, btn);
+          body.append(cat, h3, desc, foot);
+          card.append(art, body);
+          grid.appendChild(card);
+        });
+      }
+
+      function updateCart() {
+        countEl.textContent = String(cart.length);
+        clearNode(itemsEl);
+        let sum = 0;
+        if (cart.length === 0) {
+          const empty = document.createElement('p');
+          empty.textContent = 'Your bag is currently empty. Add botanicals from the shop to test the cart.';
+          itemsEl.appendChild(empty);
+        } else {
+          cart.forEach((item) => {
+            sum += item.price;
+            const row = document.createElement('div');
+            row.className = 'cart-row';
+            const n = document.createElement('span'); n.textContent = item.name;
+            const p = document.createElement('strong'); p.textContent = `R${item.price}`;
+            row.append(n, p);
+            itemsEl.appendChild(row);
+          });
+        }
+        totalEl.textContent = `R${sum}`;
+      }
+
+      document.querySelectorAll('.filter-btn[data-filter]').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeFilter = b.getAttribute('data-filter') || 'all';
+          document.querySelectorAll('.filter-btn[data-filter]').forEach((x) => x.classList.toggle('is-active', x === b));
+          renderProducts();
+        });
+      });
+
+      document.getElementById('open-cart-btn').addEventListener('click', () => drawer.classList.add('is-open'));
+      document.getElementById('close-cart-btn').addEventListener('click', () => drawer.classList.remove('is-open'));
+      drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.classList.remove('is-open'); });
+      checkoutBtn.addEventListener('click', () => {
+        checkoutBtn.textContent = cart.length ? 'Demo Checkout Verified ✓' : 'Add an Item First';
+      });
+
+      renderProducts();
+      updateCart();
+    })();
+  </script>
+</body>
+</html>

@@ -18,6 +18,7 @@ Clients can submit project briefs directly on the website or via the standalone 
 ## Key Features
 
 - **Volumetric Animated Cloud Presence**: Multi-layer HTML5 `<canvas>` cloud engine with pointer & scroll parallax, SVG cloud-bank dividers, automatic pause when hidden, and `prefers-reduced-motion` support.
+- **Interactive Mock Website Slideshow**: Real browser-framed mock websites under **Work**—**Veloura Botanicals** (E-Commerce), **Ndebele & Partners Attorneys** (Law Firm), and **Meridian Advisory** (Service Entity)—each with a full standalone interactive demo page under `demos/`.
 - **Interactive Scope Planner**: Configure website type (E-Commerce, Law Firm, Service Entity, Redesign & Hardening), scale, and modules with transparent pricing and **1 Week** estimated delivery.
 - **Security-First Architecture**: Interactive `SOURCE → TRANSFORMATION → TRUST BOUNDARY → SINK` visualizer, OWASP Top 10:2025 / ASVS / API Security Top 10 / MITRE ATT&CK / 8 Assessment Modes explorer, and live Security Posture inspector drawer.
 
@@ -26,7 +27,11 @@ Clients can submit project briefs directly on the website or via the standalone 
 ```text
 ├── index.html              # Semantic HTML5 markup with strict CSP
 ├── styles.css              # Vanilla CSS design system & animations
-├── app.js                  # Volumetric cloud engine & zero-innerHTML UI logic
+├── app.js                  # Volumetric cloud engine, slideshow & zero-innerHTML UI logic
+├── demos/
+│   ├── veloura.html        # Full mock E-Commerce website (Veloura Botanicals)
+│   ├── ndebele-law.html    # Full mock Law Firm website (Ndebele & Partners)
+│   └── meridian-advisory.html # Full mock Service Entity website (Meridian Advisory)
 ├── SECURITY.md             # AppSec framework control mapping & header guide
 ├── create-google-form.gs   # Google Apps Script used to generate the intake form
 └── README.md               # Project overview & deployment guide
