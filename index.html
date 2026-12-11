@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://docs.google.com; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <meta name="referrer" content="no-referrer">
+  <title>Cloud22 — E-Commerce &amp; Custom Website Engineering Studio</title>
+  <meta name="description" content="Cloud22 builds high-converting e-commerce storefronts, custom brand websites, and secure web applications engineered around OWASP Top 10:2025, ASVS, and cloud-native resilience.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2545'/%3E%3Cpath d='M22.5 22H11a5.5 5.5 0 1 1 5.2-7.3h1.5a3.7 3.7 0 1 1 0 7.3Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Live Volumetric Cloudscape Background -->
+  <div class="cloud-canvas-wrap" aria-hidden="true">
+    <canvas id="cloud-canvas"></canvas>
+  </div>
+  <div class="sky-haze-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Site Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="Primary navigation">
+          <a href="#top" class="brand-mark" id="brand-home-link">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </span>
+            <span>Cloud<span class="brand-num">22</span></span>
+          </a>
+
+          <ul class="nav-links">
+            <li><a href="#services" data-nav="services">Services</a></li>
+            <li><a href="#estimator" data-nav="estimator">Scope</a></li>
+            <li><a href="#work" data-nav="work">Work</a></li>
+            <li><a href="#security" data-nav="security">Security</a></li>
+            <li><a href="#process" data-nav="process">Process</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button type="button" class="nav-security-btn" id="open-security-drawer-btn" aria-haspopup="dialog" aria-controls="security-drawer-backdrop">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Security Posture</span>
+            </button>
+            <a href="#contact" class="btn btn-primary btn-sm" id="nav-cta-btn">Start a Project</a>
+            <button type="button" class="nav-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"/>
+                <line x1="4" y1="12" x2="20" y2="12"/>
+                <line x1="4" y1="17" x2="20" y2="17"/>
+              </svg>
+            </button>
+          </div>
+        </nav>
+
+        <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+          <ul>
+            <li><a href="#services" class="mobile-nav-link">Services</a></li>
+            <li><a href="#estimator" class="mobile-nav-link">Project Scope</a></li>
+            <li><a href="#work" class="mobile-nav-link">Selected Work</a></li>
+            <li><a href="#security" class="mobile-nav-link">Security Architecture</a></li>
+            <li><a href="#process" class="mobile-nav-link">Process</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Start a Project</a></li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-sm mobile-nav-link">Request a Build Brief</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy reveal is-visible">
+              <p class="hero-kicker">Cloud22 Web &amp; Commerce Studio</p>
+              <h1 class="hero-title" id="hero-heading">
+                Websites built in the <em>clouds</em>, fortified at the core.
+              </h1>
+              <p class="hero-desc">
+                We design and engineer fast, conversion-focused e-commerce storefronts, custom business websites, and cloud web applications—hardened against modern threats before a single customer visits.
+              </p>
+              <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary" id="hero-start-btn">Start Your Website</a>
+                <a href="#services" class="btn btn-secondary" id="hero-services-btn">Explore Services</a>
+              </div>
+              <div class="hero-metrics" aria-label="Cloud22 pricing and engineering highlights">
+                <div>
+                  <span class="hero-metric-val">R1,500–R2,000</span>
+                  <span class="hero-metric-label">E-commerce websites</span>
+                </div>
+                <div>
+                  <span class="hero-metric-val">Negotiable</span>
+                  <span class="hero-metric-label">Other website types</span>
+                </div>
+                <div>
+                  <span class="hero-metric-val">OWASP</span>
+                  <span class="hero-metric-label">Top 10:2025 aligned</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Floating Studio Preview -->
+            <div class="studio-stage reveal reveal-delay-1 is-visible" aria-label="Interactive Cloud22 build showcase">
+              <div class="stage-chrome">
+                <div class="stage-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="stage-tabs" role="tablist" aria-label="Preview modes">
+                  <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" aria-controls="stage-commerce" id="tab-commerce" data-stage-target="stage-commerce">E-Commerce</button>
+                  <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage-website" id="tab-website" data-stage-target="stage-website">Websites</button>
+                  <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage-shield" id="tab-shield" data-stage-target="stage-shield">Security</button>
+                </div>
+              </div>
+
+              <div class="stage-body">
+                <!-- Panel 1: Interactive Mini E-Commerce Storefront -->
+                <div class="stage-panel is-active" id="stage-commerce" role="tabpanel" aria-labelledby="tab-commerce">
+                  <div class="mini-store-head">
+                    <span class="mini-store-brand">AERO GOODS / Storefront Demo</span>
+                    <span class="mini-cart-pill" id="demo-cart-pill" aria-live="polite">Cart: <span id="demo-cart-count">0</span></span>
+                  </div>
+
+                  <div class="mini-product-card">
+                    <div class="mini-product-art" id="demo-product-art" aria-hidden="true">
+                      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                        <path d="M3 6h18"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h2 class="mini-product-title" id="demo-product-title">Cirrus Carry Pack — Sky</h2>
+                      <p class="mini-product-meta">Instant variant switching &amp; tamper-proof cart validation</p>
+                      <div class="mini-swatches" role="group" aria-label="Choose product finish">
+                        <button type="button" class="swatch-btn swatch-sky is-selected" data-variant="sky" aria-label="Sky Blue finish"></button>
+                        <button type="button" class="swatch-btn swatch-slate" data-variant="slate" aria-label="Twilight Slate finish"></button>
+                        <button type="button" class="swatch-btn swatch-sand" data-variant="sand" aria-label="Warm Sand finish"></button>
+                      </div>
+                      <div class="mini-buy-row">
+                        <span class="mini-price" id="demo-product-price">R1,480</span>
+                        <button type="button" class="btn btn-primary btn-sm" id="demo-add-cart-btn">Add to Bag</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mini-security-strip">
+                    <span>Server-side price authority &amp; tokenized checkout</span>
+                    <span>Verified</span>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Brand & Custom Websites -->
+                <div class="stage-panel" id="stage-website" role="tabpanel" aria-labelledby="tab-website">
+                  <div class="mini-web-hero">
+                    <span class="service-num">CUSTOM WEB ARCHITECTURE</span>
+                    <h3>Editorial speed, responsive motion, clean semantic SEO.</h3>
+                    <p>Built without bloated page-builders so every interaction feels instantaneous on mobile and desktop.</p>
+                  </div>
+                  <div class="mini-vitals-grid">
+                    <div class="mini-vital">
+                      <strong>100</strong>
+                      <span>Performance</span>
+                    </div>
+                    <div class="mini-vital">
+                      <strong>100</strong>
+                      <span>Accessibility</span>
+                    </div>
+                    <div class="mini-vital">
+                      <strong>A+</strong>
+                      <span>CSP Headers</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Security Boundary Snapshot -->
+                <div class="stage-panel" id="stage-shield" role="tabpanel" aria-labelledby="tab-shield">
+                  <div class="mini-sec-flow">
+                    <div class="mini-sec-step">
+                      <span>1. SOURCE</span>
+                      <span class="mini-sec-tag">Untrusted Form / API Input</span>
+                    </div>
+                    <div class="mini-sec-step">
+                      <span>2. TRANSFORMATION</span>
+                      <span class="mini-sec-tag">Schema Allowlist &amp; Normalization</span>
+                    </div>
+                    <div class="mini-sec-step">
+                      <span>3. TRUST BOUNDARY</span>
+                      <span class="mini-sec-tag">RBAC / BOLA / Rate Limit Gate</span>
+                    </div>
+                    <div class="mini-sec-step">
+                      <span>4. SINK</span>
+                      <span class="mini-sec-tag">Parameterized DB &amp; Safe DOM Output</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stage-footer">
+                  <span>Engineered by Cloud22</span>
+                  <span>Zero third-party trackers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cloud Bank Transition into Services -->
+      <div class="cloud-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path class="cloud-divider-drift" fill="rgba(255,255,255,0.48)" d="M0,78 C120,44 210,88 340,62 C470,36 590,82 740,56 C890,30 1040,78 1190,52 C1310,32 1380,62 1440,50 L1440,120 L0,120 Z"/>
+          <path fill="rgba(255,255,255,0.82)" d="M0,96 C160,64 290,104 460,76 C620,50 760,98 940,68 C1110,40 1280,86 1440,66 L1440,120 L0,120 Z"/>
+        </svg>
+      </div>
+
+      <!-- Services Section -->
+      <section class="section services-section" id="services" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">What We Build &amp; Pricing</span>
+            <h2 class="section-title" id="services-heading">E-commerce stores and custom websites crafted for <em>growth</em>.</h2>
+            <p class="section-lead">
+              E-commerce websites are transparently priced from <strong>R1,500 to R2,000</strong>. For all other website types, pricing is <strong>negotiable upon conversation</strong> so every build matches your exact goals.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card is-featured reveal">
+              <div>
+                <div class="service-head">
+                  <span class="service-num">01 / FLAGSHIP SERVICE</span>
+                  <div class="service-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                      <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                    </svg>
+                  </div>
+                </div>
+                <h3>E-Commerce Storefronts</h3>
+                <p>Custom online shops built to convert effortlessly across mobile and desktop—with frictionless product discovery, resilient carts, and security-first payment architectures.</p>
+                <div class="service-price-row">
+                  <span class="service-price-label">Pricing</span>
+                  <span class="service-price-val">R1,500 – R2,000</span>
+                </div>
+              </div>
+              <ul class="service-list">
+                <li>Bespoke storefronts, catalogs, and instant variant filtering</li>
+                <li>Server-verified pricing, promo logic &amp; race-safe inventory checks</li>
+                <li>Tokenized payment gateway integration &amp; hardened checkout flows</li>
+                <li>Order tracking portals with strict object-level authorization</li>
+              </ul>
+            </article>
+
+            <article class="service-card reveal reveal-delay-1">
+              <div>
+                <div class="service-head">
+                  <span class="service-num">02 / BRAND &amp; MARKETING</span>
+                  <div class="service-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="16" rx="2"/>
+                      <line x1="3" y1="9" x2="21" y2="9"/>
+                      <line x1="9" y1="20" x2="9" y2="9"/>
+                    </svg>
+                  </div>
+                </div>
+                <h3>Custom Business Websites</h3>
+                <p>Editorial company sites, service showcases, and digital flagships designed to earn instant trust—engineered with crisp typography, purposeful animations, and technical SEO.</p>
+                <div class="service-price-row">
+                  <span class="service-price-label">Pricing</span>
+                  <span class="service-price-val">Negotiable upon conversation</span>
+                </div>
+              </div>
+              <ul class="service-list">
+                <li>Tailored responsive design systems without generic templates</li>
+                <li>Interactive service calculators, galleries &amp; lead capture flows</li>
+                <li>Semantic HTML5, fast Core Web Vitals &amp; structured metadata</li>
+                <li>Anti-spam, rate-limited forms with clean input validation</li>
+              </ul>
+            </article>
+
+            <article class="service-card reveal">
+              <div>
+                <div class="service-head">
+                  <span class="service-num">03 / INTERACTIVE PLATFORMS</span>
+                  <div class="service-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"/>
+                      <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                  </div>
+                </div>
+                <h3>Web Applications &amp; Portals</h3>
+                <p>Booking platforms, customer dashboards, membership portals, and bespoke SaaS interfaces built on clear API contracts and verifiable access controls.</p>
+                <div class="service-price-row">
+                  <span class="service-price-label">Pricing</span>
+                  <span class="service-price-val">Negotiable upon conversation</span>
+                </div>
+              </div>
+              <ul class="service-list">
+                <li>OAuth 2.0 / OpenID Connect authentication &amp; session hygiene</li>
+                <li>Role-based &amp; object-level API authorization (BOLA/BFLA defense)</li>
+                <li>Real-time interactive UI states &amp; accessible keyboard workflows</li>
+                <li>Safe file upload handling with traversal &amp; MIME verification</li>
+              </ul>
+            </article>
+
+            <article class="service-card reveal reveal-delay-1">
+              <div>
+                <div class="service-head">
+                  <span class="service-num">04 / CLOUD &amp; RELIABILITY</span>
+                  <div class="service-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                    </svg>
+                  </div>
+                </div>
+                <h3>Cloud Launch, Migration &amp; Care</h3>
+                <p>Zero-drama deployments across AWS, Azure, and GCP with pinned dependencies, automated CI/CD verification, edge caching, and ongoing security maintenance.</p>
+                <div class="service-price-row">
+                  <span class="service-price-label">Pricing</span>
+                  <span class="service-price-val">Negotiable upon conversation</span>
+                </div>
+              </div>
+              <ul class="service-list">
+                <li>Infrastructure-as-Code &amp; hardened container deployments</li>
+                <li>Software supply chain pinning &amp; dependency auditing</li>
+                <li>Strict CSP, HSTS, rate limiting &amp; anomaly logging</li>
+                <li>Performance tuning, redesigns &amp; legacy store migrations</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Interactive Scope & Build Estimator -->
+          <div class="estimator-wrap reveal" id="estimator" aria-labelledby="estimator-heading">
+            <div class="estimator-grid">
+              <div>
+                <span class="section-eyebrow">Interactive Planner</span>
+                <h3 class="section-title" id="estimator-heading">Configure your Cloud22 build scope.</h3>
+
+                <p class="estimator-label">1. Select Website Type</p>
+                <div class="choice-row" id="estimator-type-group" role="group" aria-label="Website type">
+                  <button type="button" class="choice-chip is-active" data-est-type="ecommerce">E-Commerce Store</button>
+                  <button type="button" class="choice-chip" data-est-type="business">Business Website</button>
+                  <button type="button" class="choice-chip" data-est-type="webapp">Custom Web App</button>
+                  <button type="button" class="choice-chip" data-est-type="redesign">Redesign &amp; Hardening</button>
+                </div>
+
+                <p class="estimator-label">2. Project Scale</p>
+                <div class="choice-row" id="estimator-scale-group" role="group" aria-label="Project scale">
+                  <button type="button" class="choice-chip" data-est-scale="launch">Launch</button>
+                  <button type="button" class="choice-chip is-active" data-est-scale="growth">Growth</button>
+                  <button type="button" class="choice-chip" data-est-scale="enterprise">Scale / Custom</button>
+                </div>
+
+                <p class="estimator-label">3. Engineering &amp; Security Modules</p>
+                <div class="addon-grid" id="estimator-addons">
+                  <button type="button" class="addon-toggle" data-addon="appsec" aria-pressed="true">
+                    <span>OWASP ASVS Hardening</span>
+                    <span>+1 wk</span>
+                  </button>
+                  <button type="button" class="addon-toggle" data-addon="payments" aria-pressed="true">
+                    <span>Payments &amp; Inventory Sync</span>
+                    <span>+1 wk</span>
+                  </button>
+                  <button type="button" class="addon-toggle" data-addon="motion" aria-pressed="false">
+                    <span>Bespoke Motion System</span>
+                    <span>+1 wk</span>
+                  </button>
+                  <button type="button" class="addon-toggle" data-addon="cloud" aria-pressed="false">
+                    <span>Multi-Cloud CI/CD Setup</span>
+                    <span>+1 wk</span>
+                  </button>
+                </div>
+              </div>
+
+              <aside class="estimator-summary" aria-live="polite">
+                <div class="est-price-block">
+                  <span class="service-num">ESTIMATED PRICING</span>
+                  <div class="est-price" id="est-price">R1,500 – R2,000</div>
+                  <p class="est-price-note" id="est-price-note">Transparent fixed range for Cloud22 e-commerce websites depending on store scale.</p>
+                </div>
+                <span class="service-num">ESTIMATED DELIVERY</span>
+                <div class="est-timeline" id="est-timeline">7–9 Weeks</div>
+                <p class="est-tier-note" id="est-summary-note">Growth E-Commerce Storefront configured with 2 engineering modules.</p>
+                <ul class="est-deliverables" id="est-deliverables-list"></ul>
+                <button type="button" class="btn btn-primary" id="apply-scope-btn">Use This Scope in Brief</button>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work Showcase -->
+      <section class="section work-section" id="work" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Selected Craft</span>
+            <h2 class="section-title" id="work-heading">Digital flagships built for <em>clarity</em> and conversion.</h2>
+            <p class="section-lead">Representative architecture patterns Cloud22 delivers across retail e-commerce, B2B web platforms, and editorial brand websites.</p>
+          </div>
+
+          <div class="work-grid">
+            <article class="work-card reveal">
+              <div class="work-preview work-preview-commerce" aria-hidden="true">
+                <div class="work-mock-frame">
+                  <div class="work-mock-bar">
+                    <span>VELOURA BOTANICALS</span>
+                    <span>Cart (2)</span>
+                  </div>
+                  <div class="work-mock-lines">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="work-body">
+                <span class="work-cat">E-Commerce Storefront</span>
+                <h3>Headless Beauty &amp; Wellness Shop</h3>
+                <p>Sub-second catalog browsing, localized currency checkout, and atomic stock reservation engineered to stay rock-solid during seasonal launches.</p>
+                <div class="work-stat">+41% mobile checkout completion</div>
+              </div>
+            </article>
+
+            <article class="work-card reveal reveal-delay-1">
+              <div class="work-preview work-preview-saas" aria-hidden="true">
+                <div class="work-mock-frame">
+                  <div class="work-mock-bar">
+                    <span>STRATA LOGISTICS</span>
+                    <span>Portal</span>
+                  </div>
+                  <div class="work-mock-lines">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="work-body">
+                <span class="work-cat">Web Application &amp; API</span>
+                <h3>B2B Client Ordering &amp; Dispatch Portal</h3>
+                <p>Multi-tenant customer workspace with OAuth 2.0 SSO, strict object-level API authorization, and audit-logged invoice workflows.</p>
+                <div class="work-stat">Zero critical findings in AppSec audit</div>
+              </div>
+            </article>
+
+            <article class="work-card reveal reveal-delay-2">
+              <div class="work-preview work-preview-editorial" aria-hidden="true">
+                <div class="work-mock-frame">
+                  <div class="work-mock-bar">
+                    <span>ATELIER KOVA</span>
+                    <span>Studio</span>
+                  </div>
+                  <div class="work-mock-lines">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="work-body">
+                <span class="work-cat">Brand Website</span>
+                <h3>Architectural Studio &amp; Portfolio Site</h3>
+                <p>Atmospheric scroll choreography, responsive image pipelines, and semantic SEO structure delivering instant page transitions worldwide.</p>
+                <div class="work-stat">0.8s Largest Contentful Paint</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cloud Bank Transition into Stratospheric Security Band -->
+      <div class="cloud-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 116" preserveAspectRatio="none">
+          <path fill="hsl(215, 36%, 16%)" opacity="0.55" d="M0,72 C180,26 340,94 540,56 C740,18 920,86 1130,48 C1280,22 1370,58 1440,42 L1440,116 L0,116 Z"/>
+          <path fill="hsl(215, 42%, 9%)" d="M0,92 C200,52 380,104 600,66 C820,28 1020,94 1240,58 C1340,42 1400,64 1440,54 L1440,116 L0,116 Z"/>
+        </svg>
+      </div>
+
+      <!-- Security-First Architecture Section (AppSec Framework Integration) -->
+      <section class="section security-section" id="security" aria-labelledby="security-heading">
+        <div class="container">
+          <div class="security-top-row reveal">
+            <div class="section-header">
+              <span class="section-eyebrow">Security-By-Design Engineering</span>
+              <h2 class="section-title" id="security-heading">Every Cloud22 site is architected like a <em>vault</em>.</h2>
+              <p class="section-lead">
+                Security is not an afterthought plugin. We trace untrusted data across trust boundaries, harden software supply chains, and validate every build against modern OWASP, NIST, and threat-modelling frameworks.
+              </p>
+            </div>
+            <button type="button" class="btn btn-light btn-sm" id="inspect-live-posture-btn">Inspect Live Site Controls</button>
+          </div>
+
+          <!-- Interactive SOURCE -> TRANSFORMATION -> TRUST BOUNDARY -> SINK Visualizer -->
+          <div class="boundary-panel reveal" aria-labelledby="boundary-heading">
+            <div class="boundary-controls">
+              <h3 class="boundary-title" id="boundary-heading">Untrusted Data-Flow Trace</h3>
+              <div class="scenario-pills" role="group" aria-label="Select e-commerce or web security scenario">
+                <button type="button" class="scenario-btn is-active" data-scenario="checkout">Checkout &amp; Orders</button>
+                <button type="button" class="scenario-btn" data-scenario="auth">OAuth 2.0 &amp; Sessions</button>
+                <button type="button" class="scenario-btn" data-scenario="api">Catalog &amp; API Queries</button>
+                <button type="button" class="scenario-btn" data-scenario="uploads">Media &amp; File Uploads</button>
+              </div>
+            </div>
+
+            <div class="pipeline-track" id="pipeline-track" role="group" aria-label="Trust boundary stages">
+              <button type="button" class="pipeline-node is-selected" data-node="source">
+                <span class="node-stage">01 / SOURCE</span>
+                <span class="node-name" id="node-source-name"></span>
+                <span class="node-summary" id="node-source-summary"></span>
+              </button>
+              <button type="button" class="pipeline-node" data-node="transform">
+                <span class="node-stage">02 / TRANSFORMATION</span>
+                <span class="node-name" id="node-transform-name"></span>
+                <span class="node-summary" id="node-transform-summary"></span>
+              </button>
+              <button type="button" class="pipeline-node" data-node="boundary">
+                <span class="node-stage">03 / TRUST BOUNDARY</span>
+                <span class="node-name" id="node-boundary-name"></span>
+                <span class="node-summary" id="node-boundary-summary"></span>
+              </button>
+              <button type="button" class="pipeline-node" data-node="sink">
+                <span class="node-stage">04 / SINK</span>
+                <span class="node-name" id="node-sink-name"></span>
+                <span class="node-summary" id="node-sink-summary"></span>
+              </button>
+            </div>
+
+            <div class="boundary-detail-bar" aria-live="polite">
+              <div>
+                <p class="detail-control-title" id="detail-control-title">Active Control</p>
+                <p class="detail-control-desc" id="detail-control-desc"></p>
+              </div>
+              <div class="detail-standards" id="detail-standards"></div>
+            </div>
+          </div>
+
+          <!-- Standards, API Controls & Assessment Modes Tabs -->
+          <div class="reveal">
+            <div class="sec-tabs-bar" role="tablist" aria-label="Security discipline domains">
+              <button type="button" class="sec-tab-btn is-active" role="tab" aria-selected="true" aria-controls="sec-panel-standards" id="sec-tab-standards" data-sec-tab="sec-panel-standards">Frameworks &amp; Standards</button>
+              <button type="button" class="sec-tab-btn" role="tab" aria-selected="false" aria-controls="sec-panel-controls" id="sec-tab-controls" data-sec-tab="sec-panel-controls">App &amp; API Controls</button>
+              <button type="button" class="sec-tab-btn" role="tab" aria-selected="false" aria-controls="sec-panel-modes" id="sec-tab-modes" data-sec-tab="sec-panel-modes">8 Assessment Modes</button>
+            </div>
+
+            <div class="sec-tab-panel is-active" id="sec-panel-standards" role="tabpanel" aria-labelledby="sec-tab-standards">
+              <article class="sec-card">
+                <h3>OWASP Top 10:2025 &amp; ASVS</h3>
+                <p>Full verification across injection, broken access control, cryptography, Software Supply Chain Failures, and Mishandling of Exceptional Conditions.</p>
+              </article>
+              <article class="sec-card">
+                <h3>API &amp; GenAI Security</h3>
+                <p>Engineered to OWASP API Security Top 10 and OWASP GenAI LLM Top 10:2026 standards whenever storefronts include search, integrations, or AI assistants.</p>
+              </article>
+              <article class="sec-card">
+                <h3>Threat Intelligence &amp; SDL</h3>
+                <p>Guided by MITRE ATT&amp;CK, MITRE ATLAS, CWE Top 25, CAPEC, CVSS/EPSS risk scoring, Microsoft SDL, and NIST SSDF secure development lifecycles.</p>
+              </article>
+            </div>
+
+            <div class="sec-tab-panel" id="sec-panel-controls" role="tabpanel" aria-labelledby="sec-tab-controls">
+              <article class="sec-card">
+                <h3>Access, Auth &amp; API Defense</h3>
+                <p>OAuth 2.0 / OpenID Connect, strict BOLA &amp; BFLA object/function authorization, mass assignment protection, enumeration resistance, and SSRF filtering.</p>
+              </article>
+              <article class="sec-card">
+                <h3>Code, Data &amp; Business Logic</h3>
+                <p>Allowlist input validation, safe output encoding, safe deserialization, race-condition locks on carts &amp; coupons, and fail-closed exception handling.</p>
+              </article>
+              <article class="sec-card">
+                <h3>Cloud, Secrets &amp; Supply Chain</h3>
+                <p>Hardened AWS/Azure/GCP &amp; container configs, Infrastructure-as-Code scanning, zero hardcoded secrets, dependency pinning, and PII-safe logging.</p>
+              </article>
+            </div>
+
+            <div class="sec-tab-panel" id="sec-panel-modes" role="tabpanel" aria-labelledby="sec-tab-modes">
+              <article class="sec-card">
+                <h3>Code, App &amp; API Review</h3>
+                <p>1. Secure Code Review · 2. Application Security · 3. API Security — verifying root-cause remediation rather than noisy pattern matches.</p>
+              </article>
+              <article class="sec-card">
+                <h3>Cloud &amp; Architecture Threat Models</h3>
+                <p>4. Cloud Security · 5. Architecture Security Review · 6. Threat Modelling — mapping trust boundaries and attack chains before launch.</p>
+              </article>
+              <article class="sec-card">
+                <h3>AI/LLM &amp; Scoped Red Teaming</h3>
+                <p>7. AI / LLM Security · 8. Red Team — strictly governed by explicit Rules of Engagement, scope boundaries, and zero unintended production impact.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cloud Bank Transition Back to Daylight -->
+      <div class="cloud-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <rect width="1440" height="100" fill="hsl(215, 42%, 9%)"/>
+          <path fill="hsla(205, 58%, 96%, 0.45)" d="M0,58 C180,20 380,86 600,44 C820,6 1060,76 1280,38 C1360,24 1410,44 1440,36 L1440,100 L0,100 Z"/>
+          <path fill="hsl(205, 58%, 96%)" d="M0,78 C210,38 420,92 660,56 C900,20 1120,82 1340,52 C1390,45 1420,56 1440,52 L1440,100 L0,100 Z"/>
+        </svg>
+      </div>
+
+      <!-- Process Section -->
+      <section class="section process-section" id="process" aria-labelledby="process-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">How We Work</span>
+            <h2 class="section-title" id="process-heading">Clear skies from concept to <em>cloud launch</em>.</h2>
+          </div>
+
+          <div class="process-grid">
+            <article class="process-step reveal">
+              <span class="process-index">01</span>
+              <h3>Discovery &amp; Threat Model</h3>
+              <p>We map your commercial goals, user journeys, trust boundaries, and data flows before sketching a single screen.</p>
+            </article>
+            <article class="process-step reveal reveal-delay-1">
+              <span class="process-index">02</span>
+              <h3>UI Design &amp; Motion</h3>
+              <p>Interactive prototypes with cohesive typography, accessible contrast, and purposeful micro-animations tailored to your brand.</p>
+            </article>
+            <article class="process-step reveal reveal-delay-2">
+              <span class="process-index">03</span>
+              <h3>Hardened Engineering</h3>
+              <p>Clean semantic code, e-commerce &amp; API integrations, input/output security controls, and zero bloated third-party scripts.</p>
+            </article>
+            <article class="process-step reveal reveal-delay-3">
+              <span class="process-index">04</span>
+              <h3>Verify &amp; Cloud Deploy</h3>
+              <p>Secure code review, performance tuning, cloud deployment with strict headers, and transparent handover or ongoing care.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact / Start a Project Section -->
+      <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="reveal">
+              <span class="section-eyebrow">Start a Project</span>
+              <h2 class="section-title" id="contact-heading">Ready to launch with <em>Cloud22</em>?</h2>
+              <p class="section-lead">
+                Tell us what you are building—an e-commerce storefront, a custom brand website, or a security-hardened web application—and we will respond with a clear technical proposal.
+              </p>
+
+              <ul class="contact-info-list">
+                <li>
+                  <strong>Transparent Pricing</strong>
+                  <span>E-Commerce websites: R1,500 – R2,000 · Other website types: Negotiable upon conversation</span>
+                </li>
+                <li>
+                  <strong>Primary Focus</strong>
+                  <span>E-Commerce Storefronts, Custom Websites &amp; Web Apps</span>
+                </li>
+                <li>
+                  <strong>Security Commitment</strong>
+                  <span>OWASP Top 10:2025, ASVS &amp; Supply Chain Hardening Included</span>
+                </li>
+                <li>
+                  <strong>Response Window</strong>
+                  <span>Within 1 business day with scope &amp; timeline options</span>
+                </li>
+              </ul>
+
+              <div class="contact-direct-cta">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScnYktKF43mA5K2paIovrYMywywB4sgGbC9_NeNg1-ipTxyIg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="open-gform-direct-btn">Open Google Form ↗</a>
+              </div>
+            </div>
+
+            <div class="contact-form-card reveal reveal-delay-1">
+              <div class="gform-header">
+                <div>
+                  <h3 class="gform-header-title">Cloud22 Project Brief Form</h3>
+                  <p class="gform-header-sub">Fill in directly below or open full-screen in Google Forms.</p>
+                </div>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScnYktKF43mA5K2paIovrYMywywB4sgGbC9_NeNg1-ipTxyIg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="open-gform-newtab-btn">Open in New Tab ↗</a>
+              </div>
+
+              <div class="scope-banner" id="scope-copy-banner" role="status" aria-live="polite">
+                <div class="scope-banner-text">
+                  <strong>Selected Scope Ready to Paste</strong>
+                  <span id="scope-banner-summary"></span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="copy-scope-btn">Copy Scope</button>
+              </div>
+
+              <div class="gform-embed-wrap">
+                <iframe
+                  id="cloud22-google-form"
+                  class="gform-embed"
+                  src="https://docs.google.com/forms/d/e/1FAIpQLScnYktKF43mA5K2paIovrYMywywB4sgGbC9_NeNg1-ipTxyIg/viewform?embedded=true"
+                  title="Cloud22 Website &amp; E-Commerce Project Brief Form"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  sandbox="allow-forms allow-scripts allow-same-origin allow-popups">
+                  Loading Cloud22 project brief form…
+                </iframe>
+              </div>
+
+              <div class="gform-security-foot">
+                <span>Sandboxed embed restricted to https://docs.google.com via CSP frame-src.</span>
+                <span>Zero third-party page scripts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#top" class="brand-mark">
+              <span class="brand-emblem" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                </svg>
+              </span>
+              <span>Cloud<span class="brand-num">22</span></span>
+            </a>
+            <p>E-commerce storefronts, bespoke websites, and security-first cloud engineering built to perform above the noise.</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#services">Services</a>
+            <a href="#estimator">Scope Planner</a>
+            <a href="#work">Selected Work</a>
+            <a href="#security">Security Framework</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Cloud22 Studio. All rights reserved.</span>
+          <span>Engineered with Zero Third-Party Scripts &amp; Strict CSP</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Live Security Posture Inspector Drawer -->
+  <div class="drawer-backdrop" id="security-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="security-drawer-title">
+    <div class="security-drawer">
+      <div class="drawer-head">
+        <h2 id="security-drawer-title">Live Site Security Posture</h2>
+        <button type="button" class="drawer-close" id="close-security-drawer-btn" aria-label="Close security posture inspector">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="posture-list" id="posture-checklist"></ul>
+
+      <div>
+        <p class="detail-control-title">Sanitized Session Security Log (No PII)</p>
+        <div class="audit-log-box" id="security-audit-log" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
