@@ -402,41 +402,37 @@
   function initScopeEstimator() {
     const typeMeta = Object.create(null);
     typeMeta.ecommerce = {
-      label: 'E-Commerce Storefront',
-      baseWeeks: 4,
+      label: 'E-Commerce Website',
       priceDisplay: 'R1,500 – R2,000',
-      priceNote: 'Transparent fixed range for Cloud22 e-commerce websites depending on store scale.',
+      priceNote: 'Transparent fixed range for Cloud code 22 e-commerce websites depending on store scale.',
       deliverables: [
         'Custom responsive storefront & product catalog UI',
         'Server-verified cart, pricing & promo code engine',
         'Tokenized payment gateway & webhook verification'
       ]
     };
-    typeMeta.business = {
-      label: 'Custom Business Website',
-      baseWeeks: 2,
+    typeMeta.lawfirm = {
+      label: 'Law Firm Website',
       priceDisplay: 'Negotiable',
-      priceNote: 'Pricing for custom business websites is negotiable upon conversation.',
+      priceNote: 'Pricing for law firm websites is negotiable upon conversation.',
       deliverables: [
-        'Bespoke design system & atmospheric motion',
-        'Technical SEO, semantic structure & Core Web Vitals',
-        'Validated, rate-limited lead capture & inquiry flows'
+        'Practice area architecture & attorney profile directory',
+        'Confidential consultation intake & client trust design',
+        'POPIA-conscious, hardened contact & document workflows'
       ]
     };
-    typeMeta.webapp = {
-      label: 'Custom Web Application',
-      baseWeeks: 5,
+    typeMeta.services = {
+      label: 'Service Entity Website',
       priceDisplay: 'Negotiable',
-      priceNote: 'Pricing for custom web applications & portals is negotiable upon conversation.',
+      priceNote: 'Pricing for service businesses & entities is negotiable upon conversation.',
       deliverables: [
-        'Interactive client portal & responsive UI architecture',
-        'OAuth 2.0 / OIDC auth & object-level API authorization',
-        'Automated validation, audit logging & exception safety'
+        'Tailored service showcase & booking or inquiry flows',
+        'Technical SEO, semantic structure & Core Web Vitals',
+        'Responsive design system with smooth animations'
       ]
     };
     typeMeta.redesign = {
       label: 'Redesign & Security Hardening',
-      baseWeeks: 3,
       priceDisplay: 'Negotiable',
       priceNote: 'Pricing for redesigns & security hardening is negotiable upon conversation.',
       deliverables: [
@@ -446,16 +442,16 @@
       ]
     };
 
-    const scaleWeeks = Object.create(null);
-    scaleWeeks.launch = { add: 0, label: 'Launch' };
-    scaleWeeks.growth = { add: 1, label: 'Growth' };
-    scaleWeeks.enterprise = { add: 3, label: 'Scale / Custom' };
+    const scaleLabels = Object.create(null);
+    scaleLabels.launch = { label: 'Launch' };
+    scaleLabels.growth = { label: 'Growth' };
+    scaleLabels.enterprise = { label: 'Scale / Custom' };
 
     const addonLabels = Object.create(null);
     addonLabels.appsec = 'OWASP ASVS & Threat Model Verification';
-    addonLabels.payments = 'Multi-Currency Payments & Stock Sync';
+    addonLabels.payments = 'Online Payments & Booking Sync';
     addonLabels.motion = 'Bespoke Scroll & Canvas Motion Choreography';
-    addonLabels.cloud = 'Multi-Cloud IaC & Hardened CI/CD Pipeline';
+    addonLabels.cloud = 'Cloud Hosting & Hardened CI/CD Setup';
 
     const state = {
       type: 'ecommerce',
@@ -475,11 +471,8 @@
 
     function renderEstimate() {
       const t = typeMeta[state.type];
-      const s = scaleWeeks[state.scale];
+      const s = scaleLabels[state.scale];
       if (!t || !s) return;
-
-      const minW = t.baseWeeks + s.add + state.addons.size;
-      const maxW = minW + 2;
 
       if (priceDisplayEl) {
         priceDisplayEl.textContent = t.priceDisplay;
@@ -488,7 +481,7 @@
         priceNoteEl.textContent = t.priceNote;
       }
       if (timelineEl) {
-        timelineEl.textContent = `${minW}–${maxW} Weeks`;
+        timelineEl.textContent = '1 Week';
       }
       if (summaryNoteEl) {
         summaryNoteEl.textContent = `${s.label} ${t.label} configured with ${state.addons.size} engineering module${state.addons.size === 1 ? '' : 's'}.`;
@@ -527,7 +520,7 @@
     scaleButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const val = btn.getAttribute('data-est-scale');
-        if (!val || !Object.prototype.hasOwnProperty.call(scaleWeeks, val)) return;
+        if (!val || !Object.prototype.hasOwnProperty.call(scaleLabels, val)) return;
         state.scale = val;
         scaleButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
         renderEstimate();
@@ -558,7 +551,7 @@
         const chosenAddons = Array.from(state.addons).map((k) => addonLabels[k]).join(', ');
         const priceGuide = state.type === 'ecommerce' ? 'R1,500 – R2,000' : 'Negotiable upon conversation';
         const summaryText = SecurityPipeline.normalizeText(
-          `${scaleWeeks[state.scale].label} ${typeMeta[state.type].label} (${priceGuide}) · Modules: ${chosenAddons || 'Core Security & Build'}.`,
+          `${scaleLabels[state.scale].label} ${typeMeta[state.type].label} (${priceGuide} · Est. Delivery: 1 Week) · Modules: ${chosenAddons || 'Core Security & Build'}.`,
           600
         );
 
@@ -883,7 +876,7 @@
       {
         title: 'Sandboxed Google Form Isolation',
         status: 'ENFORCED',
-        desc: 'Embedded Cloud22 inquiry form runs inside a sandboxed iframe with no-referrer policy and rel="noopener noreferrer" links.'
+        desc: 'Embedded Cloud code 22 inquiry form runs inside a sandboxed iframe with no-referrer policy and rel="noopener noreferrer" links.'
       },
       {
         title: 'Fail-Closed Exception & PII Hygiene',

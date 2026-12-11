@@ -1,24 +1,25 @@
-# Cloud22 — E-Commerce & Custom Website Engineering Studio
+# Cloud code 22 — Websites for E-Commerce, Law Firms & Service Entities
 
-Cloud22 is a modern, atmospheric, security-first studio website built with zero third-party script dependencies, a live volumetric `<canvas>` cloudscape background, interactive e-commerce & website showcases, transparent ZAR pricing, an embedded Google Forms intake flow, and OWASP Top 10:2025 / ASVS security controls.
+**Cloud code 22** is a website company building tailored, atmospheric, security-first websites for e-commerce stores, law firms, and other service entities—delivered in **1 week**.
 
 ## Pricing & Services
 
-- **E-Commerce Storefronts**: **R1,500 – R2,000**
-- **Custom Business Websites**: **Negotiable upon conversation**
-- **Web Applications & Portals**: **Negotiable upon conversation**
-- **Cloud Launch, Migration & Care**: **Negotiable upon conversation**
+- **E-Commerce Websites**: **R1,500 – R2,000**
+- **Law Firm Websites**: **Negotiable upon conversation**
+- **Service Business & Entity Websites** (consultancies, clinics, accounting practices, agencies, etc.): **Negotiable upon conversation**
+- **Web Portals, Redesigns & Cloud Care**: **Negotiable upon conversation**
+- **Estimated Delivery**: **1 Week**
 
 ## Project Inquiry Form
 
 Clients can submit project briefs directly on the website or via the standalone Google Form:
-- [Cloud22 Project Brief Form](https://docs.google.com/forms/d/e/1FAIpQLScnYktKF43mA5K2paIovrYMywywB4sgGbC9_NeNg1-ipTxyIg/viewform)
+- [Cloud code 22 Project Brief Form](https://docs.google.com/forms/d/e/1FAIpQLScnYktKF43mA5K2paIovrYMywywB4sgGbC9_NeNg1-ipTxyIg/viewform)
 
 ## Key Features
 
 - **Volumetric Animated Cloud Presence**: Multi-layer HTML5 `<canvas>` cloud engine with pointer & scroll parallax, SVG cloud-bank dividers, automatic pause when hidden, and `prefers-reduced-motion` support.
-- **Interactive Hero Studio Stage**: Live mini storefront demo (ZAR variants + bounded cart), custom web vitals snapshot, and security boundary preview.
-- **Interactive Scope Planner**: Configure website type, scale, and engineering/security modules, see dynamic pricing (`R1,500 – R2,000` for e-commerce or `Negotiable`), and copy the formatted brief directly for the Google Form.
+- **Interactive Hero Showcase**: Live e-commerce storefront demo (ZAR variants + bounded cart), law firm & service entity overview, and security boundary snapshot.
+- **Interactive Scope Planner**: Configure website type (E-Commerce, Law Firm, Service Entity, Redesign & Hardening), scale, and modules with transparent pricing and **1 Week** estimated delivery.
 - **Security-First Architecture**: Interactive `SOURCE → TRANSFORMATION → TRUST BOUNDARY → SINK` visualizer, OWASP Top 10:2025 / ASVS / API Security Top 10 / MITRE ATT&CK / 8 Assessment Modes explorer, and live Security Posture inspector drawer.
 
 ## Repository Structure
@@ -34,7 +35,7 @@ Clients can submit project briefs directly on the website or via the standalone 
 
 ## Running Locally or Deploying
 
-Because Cloud22 uses pure HTML, Vanilla CSS, and Vanilla JavaScript with zero build steps or external CDN scripts, you can deploy it directly to **GitHub Pages**, **Cloudflare Pages**, **Netlify**, **Vercel**, **AWS S3/CloudFront**, or any static web server.
+Because Cloud code 22 uses pure HTML, Vanilla CSS, and Vanilla JavaScript with zero build steps or external CDN scripts, you can deploy it directly to **GitHub Pages**, **Cloudflare Pages**, **Netlify**, **Vercel**, **AWS S3/CloudFront**, or any static web server.
 
 To preview locally:
 
