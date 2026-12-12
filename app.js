@@ -547,7 +547,48 @@
   }
 
   /* ========================================================================
-     6. Contact Copy-Scope Helper
+     6. Embedded Live Website Cards (Click-to-Browse Scroll Protection)
+     ======================================================================== */
+  function initLiveWebsiteFrames() {
+    const cards = Array.from(document.querySelectorAll('.live-work-card'));
+    if (cards.length === 0) return;
+
+    function setCardInteractive(targetCard, isInteractive) {
+      targetCard.classList.toggle('is-interactive', isInteractive);
+      const toggleBtn = targetCard.querySelector('.lw-browse-btn');
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', String(isInteractive));
+        toggleBtn.textContent = isInteractive ? 'Done Browsing' : 'Browse Site';
+      }
+    }
+
+    cards.forEach((card) => {
+      const toggleBtn = card.querySelector('.lw-browse-btn');
+      const shieldBtn = card.querySelector('.lw-interact-shield');
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const next = !card.classList.contains('is-interactive');
+          cards.forEach((c) => {
+            if (c !== card) setCardInteractive(c, false);
+          });
+          setCardInteractive(card, next);
+        });
+      }
+
+      if (shieldBtn) {
+        shieldBtn.addEventListener('click', () => {
+          cards.forEach((c) => {
+            if (c !== card) setCardInteractive(c, false);
+          });
+          setCardInteractive(card, true);
+        });
+      }
+    });
+  }
+
+  /* ========================================================================
+     7. Contact Copy-Scope Helper
      ======================================================================== */
   function initContactHelpers() {
     const copyBtn = document.getElementById('copy-scope-btn');
@@ -579,6 +620,7 @@
     safeExecute(initNavigationAndMotion);
     safeExecute(initScopeEstimator);
     safeExecute(initWorkSlideshow);
+    safeExecute(initLiveWebsiteFrames);
     safeExecute(initContactHelpers);
   });
 })();

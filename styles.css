@@ -1030,20 +1030,21 @@ button {
   box-shadow: var(--shadow-cloud-lg);
 }
 
-.lw-preview {
-  display: block;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(145, 195, 240, 0.25);
-}
-
 .lw-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 16px;
+  gap: 12px;
+  padding: 11px 16px;
   background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
   border-bottom: 1px solid rgba(145, 195, 240, 0.28);
+}
+
+.lw-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .lw-dots {
@@ -1062,123 +1063,126 @@ button {
 .lw-dots span:nth-child(2) { background: #fbbc04; }
 .lw-dots span:nth-child(3) { background: #34a853; }
 
-.lw-host {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--ink-muted);
+.lw-window-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
 }
 
-.lw-live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
+.lw-browse-btn {
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: #e7f8ef;
-  color: #137347;
-  font-size: 0.7rem;
+  border: 1px solid rgba(19, 99, 184, 0.24);
+  background: var(--cloud-white);
+  color: var(--azure-strong);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lw-browse-btn:hover {
+  background: var(--azure-soft);
+  border-color: var(--azure-mid);
+}
+
+.live-work-card.is-interactive .lw-browse-btn {
+  background: var(--azure-strong);
+  color: var(--cloud-white);
+  border-color: var(--azure-strong);
+}
+
+.lw-snapshot-tag {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--azure-soft);
+  color: var(--azure-strong);
+  font-size: 0.71rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   flex-shrink: 0;
 }
 
-.lw-live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #1ca665;
-}
-
-.lw-canvas {
-  padding: 34px 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 176px;
+.lw-frame-wrap {
   position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 340px;
+  background: linear-gradient(145deg, #eef6fd 0%, #f8fcff 100%);
   overflow: hidden;
-  transition: filter 0.3s ease;
+  border-bottom: 1px solid rgba(145, 195, 240, 0.24);
 }
 
-.live-work-card:hover .lw-canvas {
-  filter: brightness(1.03);
+.lw-snapshot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
-.lw-canvas-kicker {
-  font-size: 0.7rem;
+.lw-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 222.22%;
+  height: 222.22%;
+  border: 0;
+  transform: scale(0.45);
+  transform-origin: 0 0;
+  background: #ffffff;
+}
+
+.lw-interact-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 14px;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.lw-interact-shield:hover {
+  background: rgba(11, 36, 66, 0.08);
+}
+
+.lw-interact-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-deep);
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  opacity: 0.84;
+  box-shadow: 0 8px 20px -6px rgba(11, 36, 66, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  opacity: 0.92;
+  transition: transform 0.22s var(--ease-cloud), opacity 0.22s ease;
 }
 
-.lw-canvas-title {
-  font-size: clamp(1.38rem, 2.2vw, 1.78rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin-bottom: 6px;
+.lw-interact-shield:hover .lw-interact-pill {
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
-.lw-canvas-sub {
-  font-size: 0.86rem;
-  opacity: 0.88;
-}
-
-/* Tailored visual identity per live project */
-.lw-canvas--bakery {
-  background: linear-gradient(135deg, #fdf5ea 0%, #f5e2c8 62%, #ebd0ad 100%);
-  color: #3d2415;
-}
-
-.lw-canvas--bakery .lw-canvas-title {
-  font-family: var(--font-serif);
-  font-weight: 700;
-}
-
-.lw-canvas--bakery .lw-canvas-kicker {
-  color: #8c4f27;
-}
-
-.lw-canvas--primemode {
-  background: linear-gradient(135deg, #0d1624 0%, #162842 58%, #1d3c63 100%);
-  color: #ffffff;
-}
-
-.lw-canvas--primemode .lw-canvas-kicker {
-  color: #7cc0ff;
-}
-
-.lw-canvas--primemode .lw-canvas-title {
-  letter-spacing: 0.12em;
-}
-
-.lw-canvas--ortho {
-  background: linear-gradient(135deg, #0f4c5c 0%, #166e7a 58%, #218b91 100%);
-  color: #ffffff;
-}
-
-.lw-canvas--ortho .lw-canvas-kicker {
-  color: #b2f0eb;
-}
-
-.lw-canvas--fha {
-  background: linear-gradient(135deg, #102a52 0%, #1a427a 58%, #255ca3 100%);
-  color: #ffffff;
-}
-
-.lw-canvas--fha .lw-canvas-kicker {
-  color: #f6ce7d;
+.live-work-card.is-interactive .lw-interact-shield {
+  display: none;
 }
 
 .lw-body {
-  padding: 24px 26px 26px;
+  padding: 20px 24px 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1189,7 +1193,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   flex-wrap: wrap;
 }
 
@@ -1208,23 +1212,18 @@ button {
 }
 
 .lw-body h3 {
-  margin: 0 0 8px;
-  font-size: 1.24rem;
+  margin: 0 0 6px;
+  font-size: 1.18rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink-deep);
 }
 
 .lw-body p {
-  margin: 0 0 20px;
-  font-size: 0.91rem;
+  margin: 0;
+  font-size: 0.9rem;
   color: var(--ink-secondary);
-  line-height: 1.6;
-  flex: 1;
-}
-
-.lw-visit-btn {
-  align-self: flex-start;
+  line-height: 1.58;
 }
 
 .work-stage-wrap {
@@ -2349,6 +2348,18 @@ button {
 
   .google-form-frame {
     height: 680px;
+  }
+
+  .lw-frame-wrap {
+    aspect-ratio: auto;
+    height: 430px;
+    min-height: 430px;
+  }
+
+  .lw-iframe {
+    width: 100%;
+    height: 100%;
+    transform: none;
   }
 }
 
