@@ -4,274 +4,309 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
-  <title>Veloura Botanicals — E-Commerce Demo by Cloud Code 22</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b3127'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff' font-size='16' font-family='Georgia,serif'%3EV%3C/text%3E%3C/svg%3E">
+  <title>Veloura Botanicals — E-Commerce Storefront Demo | Cloud Code 22</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2d24'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23fff' font-size='16' font-family='Georgia,serif'%3EV%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #faf7f2;
-      --surface: #ffffff;
-      --sage-900: #1b3127;
-      --sage-700: #2f5242;
-      --sage-100: #e7f0eb;
-      --sand-200: #efe6d8;
-      --ink: #1b241f;
-      --muted: #5b6961;
-      --border: rgba(27, 49, 39, 0.11);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+      --bg: #f8f5ef;
+      --paper: #ffffff;
+      --stone: #efe9df;
+      --forest: #1d2d24;
+      --forest-soft: #2e4538;
+      --amber: #9e6b3b;
+      --ink: #1b221e;
+      --muted: #5d6760;
+      --line: rgba(29, 45, 36, 0.12);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.6; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
-    .demo-banner {
-      background: #0f1b2b; color: #e2ecf6; padding: 10px 20px; font-size: 0.82rem;
+    img { display: block; max-width: 100%; }
+    .demo-bar {
+      background: #102033; color: #e6f0fa; padding: 9px 22px; font-size: 0.8rem;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .demo-banner a { color: #56ccf2; font-weight: 600; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(250, 247, 242, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; }
-    .logo { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.04em; color: var(--sage-900); }
-    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--sage-900); }
-    .cart-btn {
-      border: 0; background: var(--sage-900); color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    .demo-bar a { color: #8fd3ff; font-weight: 600; }
+    .announce { background: var(--forest); color: #e8efe9; text-align: center; padding: 8px 16px; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(248, 245, 239, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 74px; gap: 16px; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .nav-links a:hover { color: var(--forest); }
+    .brand { font-family: var(--serif); font-size: 1.55rem; letter-spacing: 0.18em; color: var(--forest); text-align: center; }
+    .nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+    .bag-btn {
+      border: 1px solid var(--forest); background: transparent; color: var(--forest);
+      padding: 8px 18px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease;
     }
-    .hero {
-      padding: 64px 0 56px;
-      background: radial-gradient(circle at 80% 25%, #e2ece6 0%, transparent 55%), linear-gradient(180deg, #f5efe4 0%, var(--bg) 100%);
+    .bag-btn:hover { background: var(--forest); color: #fff; }
+    .hero { padding: 54px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+    .kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
+    h1 { font-family: var(--serif); font-size: clamp(2.4rem, 4.6vw, 3.85rem); line-height: 1.06; font-weight: 400; color: var(--forest); margin: 14px 0 20px; }
+    h1 em { font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 440px; margin: 0 0 30px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-dark { display: inline-block; padding: 13px 28px; border-radius: 999px; background: var(--forest); color: #fff; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; border: 0; cursor: pointer; }
+    .btn-dark:hover { background: var(--forest-soft); }
+    .btn-ghost { font-size: 0.84rem; font-weight: 600; border-bottom: 1px solid var(--forest); padding-bottom: 3px; color: var(--forest); }
+    .hero-photo-frame { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(29, 45, 36, 0.28); }
+    .hero-photo-frame img { width: 100%; height: 460px; object-fit: cover; }
+    .hero-caption {
+      position: absolute; bottom: 18px; left: 18px; right: 18px; padding: 14px 18px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem;
     }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
-    .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage-700); }
-    h1 { font-family: var(--font-serif); font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.08; margin: 12px 0 18px; color: var(--sage-900); font-weight: 600; }
-    .hero p { color: var(--muted); max-width: 500px; margin: 0 0 26px; font-size: 1.02rem; }
-    .btn { display: inline-block; padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: 0.92rem; background: var(--sage-900); color: #fff; border: 0; cursor: pointer; }
-    .hero-visual {
-      border-radius: 24px; padding: 32px; background: linear-gradient(155deg, #213d30, #3a6350); color: #f4f7f5;
-      box-shadow: 0 24px 48px -18px rgba(27, 49, 39, 0.35);
-    }
-    .bottle-card {
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px;
-      padding: 24px; display: grid; gap: 10px;
-    }
-    .bottle-card strong { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; }
-    .bottle-card span { font-size: 0.86rem; color: #cfe2d8; }
-    .catalog { padding: 56px 0 72px; }
-    .cat-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
-    .cat-top h2 { font-family: var(--font-serif); font-size: 1.9rem; margin: 0; color: var(--sage-900); }
+    .hero-caption strong { color: var(--forest); font-family: var(--serif); font-size: 0.98rem; }
+    .pillars { border-block: 1px solid var(--line); background: var(--paper); padding: 24px 0; }
+    .pillars-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+    .pillars-row strong { display: block; color: var(--forest); font-size: 0.88rem; margin-bottom: 2px; }
+    .catalog { padding: 68px 0 80px; }
+    .cat-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 32px; }
+    .cat-head h2 { font-family: var(--serif); font-size: 2.1rem; font-weight: 400; margin: 0; color: var(--forest); }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-    .filter-btn.is-active { background: var(--sage-900); color: #fff; border-color: var(--sage-900); }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
-      display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -14px rgba(27,49,39,0.16); }
-    .card-art { height: 170px; display: grid; place-items: center; position: relative; }
-    .art-1 { background: linear-gradient(145deg, #e5efe8, #f7efe2); }
-    .art-2 { background: linear-gradient(145deg, #f3e4d4, #faf5ee); }
-    .art-3 { background: linear-gradient(145deg, #dce9e2, #edf4f0); }
-    .art-4 { background: linear-gradient(145deg, #ece7da, #f6f2ea); }
-    .art-5 { background: linear-gradient(145deg, #d7e5dc, #eef4f0); }
-    .art-6 { background: linear-gradient(145deg, #f1e6db, #f9f3eb); }
-    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
-    .card-cat { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage-700); }
-    .card h3 { margin: 6px 0 8px; font-size: 1.08rem; color: var(--sage-900); }
-    .card p { margin: 0 0 18px; font-size: 0.88rem; color: var(--muted); flex: 1; }
-    .card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
-    .price { font-weight: 700; font-size: 1.04rem; color: var(--sage-900); }
-    .add-btn { border: 0; background: var(--sage-100); color: var(--sage-900); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-    .add-btn:hover { background: var(--sage-900); color: #fff; }
-    .drawer-bg { position: fixed; inset: 0; background: rgba(15, 25, 20, 0.5); display: none; justify-content: flex-end; z-index: 40; }
+    .filter-btn { border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 8px 18px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.is-active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+    .product { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.28s ease, box-shadow 0.28s ease; }
+    .product:hover { transform: translateY(-5px); box-shadow: 0 20px 44px -18px rgba(29,45,36,0.18); }
+    .product-visual { height: 210px; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 16px; }
+    .pv-1 { background: linear-gradient(155deg, #e7dfd1 0%, #f5efe6 100%); }
+    .pv-2 { background: linear-gradient(155deg, #dce5de 0%, #eff3ef 100%); }
+    .pv-3 { background: linear-gradient(155deg, #ebe0d2 0%, #f7f1e8 100%); }
+    .pv-4 { background: linear-gradient(155deg, #dfe6df 0%, #f3f5f1 100%); }
+    .pv-5 { background: linear-gradient(155deg, #e6dccf 0%, #f6f0e7 100%); }
+    .pv-6 { background: linear-gradient(155deg, #dce7e1 0%, #f0f6f3 100%); }
+    .vessel { position: absolute; inset: 0; display: grid; place-items: center; }
+    .vessel-shape { width: 54px; height: 108px; border-radius: 14px 14px 10px 10px; box-shadow: 0 18px 26px -10px rgba(29,45,36,0.28), inset 0 2px 6px rgba(255,255,255,0.45); position: relative; }
+    .vessel-shape::before { content: ""; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); width: 22px; height: 16px; border-radius: 4px 4px 0 0; background: #2d261e; }
+    .v-amber { background: linear-gradient(135deg, #8b5528, #5b3314); }
+    .v-sage { background: linear-gradient(135deg, #88a08e, #5f7966); }
+    .v-cream { width: 82px; height: 64px; border-radius: 12px; background: linear-gradient(135deg, #f3ede2, #d8cfc0); }
+    .v-cream::before { width: 78px; height: 14px; top: -11px; border-radius: 6px 6px 2px 2px; background: #ebe4d7; }
+    .vol-tag { position: relative; z-index: 1; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--forest); background: rgba(255,255,255,0.82); padding: 4px 9px; border-radius: 999px; }
+    .product-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .product-cat { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+    .product h3 { font-family: var(--serif); font-size: 1.24rem; font-weight: 500; margin: 6px 0 8px; color: var(--forest); }
+    .product p { margin: 0 0 18px; font-size: 0.86rem; color: var(--muted); flex: 1; }
+    .product-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); }
+    .price { font-weight: 700; font-size: 1rem; color: var(--forest); }
+    .add-btn { border: 1px solid var(--forest); background: transparent; color: var(--forest); padding: 7px 15px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .add-btn:hover { background: var(--forest); color: #fff; }
+    .drawer-bg { position: fixed; inset: 0; background: rgba(16, 26, 20, 0.52); backdrop-filter: blur(4px); display: none; justify-content: flex-end; z-index: 50; }
     .drawer-bg.is-open { display: flex; }
-    .drawer { width: min(380px, 100%); background: var(--surface); height: 100%; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    .drawer { width: min(400px, 100%); background: var(--paper); height: 100%; padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .drawer-head strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; color: var(--forest); }
     .drawer-items { flex: 1; overflow-y: auto; display: grid; gap: 10px; align-content: start; }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 0.88rem; }
-    .checkout-note { font-size: 0.78rem; color: var(--sage-700); background: var(--sage-100); padding: 10px 12px; border-radius: 10px; }
-    footer { background: var(--sage-900); color: #cfe2d8; padding: 36px 0; font-size: 0.86rem; }
+    .bag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 0.86rem; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 700; }
+    footer { background: var(--forest); color: #d5e0d8; padding: 40px 0; font-size: 0.84rem; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-    @media (max-width: 820px) { .hero-grid, .grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media (max-width: 860px) { .hero-grid, .grid, .pillars-row { grid-template-columns: 1fr; } .nav { grid-template-columns: 1fr auto; } .nav-links { display: none; } .brand { text-align: left; } .hero-photo-frame img { height: 320px; } }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    <span><strong>Cloud Code 22 Mock E-Commerce Website</strong> — Example storefront (R1,500 – R2,000 · 1-Week Delivery)</span>
-    <a href="../index.html#work">← Back to Cloud Code 22</a>
+  <div class="demo-bar">
+    <span><strong>Cloud Code 22 · Concept E-Commerce Website</strong> — Stores from R1,500 – R2,000 · 1-Week Delivery</span>
+    <a href="../index.html#work">← Return to Cloud Code 22</a>
   </div>
+  <div class="announce">Complimentary South African Courier Over R750 · Small-Batch Cape Town Botanicals</div>
 
   <header>
     <div class="wrap nav">
-      <a href="#top" class="logo">VELOURA BOTANICALS</a>
-      <nav class="nav-links" aria-label="Store navigation">
-        <a href="#shop">Shop All</a>
-        <a href="#shop">Serums</a>
-        <a href="#shop">Cleansers</a>
-        <a href="#shop">Ritual Kits</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#collection">Shop</a>
+        <a href="#collection">Serums</a>
+        <a href="#collection">Rituals</a>
       </nav>
-      <button type="button" class="cart-btn" id="open-cart-btn">Bag (<span id="cart-count">0</span>)</button>
+      <a href="#top" class="brand">VELOURA</a>
+      <div class="nav-right">
+        <button type="button" class="bag-btn" id="open-bag-btn">Bag (<span id="bag-count">0</span>)</button>
+      </div>
     </div>
   </header>
 
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Cape Town Botanical Skincare</span>
-        <h1>Pure botanicals, formulated for luminous skin.</h1>
-        <p>Cold-pressed Marula, Rooibos, and Kalahari melon extracts bottled in small batches with fast nationwide delivery across South Africa.</p>
-        <a href="#shop" class="btn">Shop Collection</a>
+        <span class="kicker">Cape Town · Cold-Pressed Skincare</span>
+        <h1>Botanical rituals crafted for <em>radiant</em> daily calm.</h1>
+        <p>Wild-harvested Marula, organic Cederberg Rooibos, and Kalahari melon seed extracts formulated in small batches for sunlit South African skin.</p>
+        <div class="hero-cta">
+          <a href="#collection" class="btn-dark">Shop Collection</a>
+          <a href="#collection" class="btn-ghost">Explore Best Sellers</a>
+        </div>
       </div>
-      <div class="hero-visual">
-        <div class="bottle-card">
-          <span>Bestseller · 50ml Glass Dropper</span>
-          <strong>Marula Radiance Elixir</strong>
-          <span>Cold-pressed botanical oil rich in antioxidants &amp; omega-9.</span>
-          <strong>R420</strong>
+      <div class="hero-photo-frame">
+        <img src="../assets/veloura-hero.jpg" alt="Veloura Botanicals frosted glass serum bottles and ceramic moisturiser jar on travertine stone">
+        <div class="hero-caption">
+          <div><strong>The Radiance Trio</strong> · Cold-Pressed Botanical Set</div>
+          <strong>R990</strong>
         </div>
       </div>
     </div>
   </section>
 
-  <main class="catalog" id="shop">
+  <div class="pillars">
+    <div class="wrap pillars-row">
+      <div><strong>100% Locally Sourced</strong>Indigenous Cape &amp; Kalahari botanicals</div>
+      <div><strong>Nationwide Courier</strong>2–3 business days across South Africa</div>
+      <div><strong>Refillable Glass</strong>Small-batch apothecary vessels</div>
+    </div>
+  </div>
+
+  <main class="catalog" id="collection">
     <div class="wrap">
-      <div class="cat-top">
-        <h2>Shop Collection</h2>
-        <div class="filters" role="group" aria-label="Filter products">
+      <div class="cat-head">
+        <h2>The Apothecary Collection</h2>
+        <div class="filters" role="group" aria-label="Filter collection">
           <button type="button" class="filter-btn is-active" data-filter="all">All</button>
           <button type="button" class="filter-btn" data-filter="serum">Serums</button>
           <button type="button" class="filter-btn" data-filter="cleanser">Cleansers</button>
-          <button type="button" class="filter-btn" data-filter="moisturiser">Moisturisers</button>
+          <button type="button" class="filter-btn" data-filter="cream">Creams</button>
         </div>
       </div>
-      <div class="grid" id="product-grid"></div>
+      <div class="grid" id="catalog-grid"></div>
     </div>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>&copy; 2026 Veloura Botanicals · Mock E-Commerce Storefront</span>
-      <span>Built by Cloud Code 22 · Tokenized ZAR Checkout Ready</span>
+      <span>&copy; 2026 Veloura Botanicals · Concept Storefront Demo</span>
+      <span>Designed &amp; built by Cloud Code 22</span>
     </div>
   </footer>
 
-  <div class="drawer-bg" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag">
+  <div class="drawer-bg" id="bag-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag">
     <div class="drawer">
       <div class="drawer-head">
         <strong>Your Shopping Bag</strong>
-        <button type="button" class="filter-btn" id="close-cart-btn">Close</button>
+        <button type="button" class="filter-btn" id="close-bag-btn">Close</button>
       </div>
-      <div class="drawer-items" id="cart-items"></div>
-      <div class="checkout-note">Free South African courier delivery on orders over R750. Server-verified ZAR checkout.</div>
-      <div style="display:flex;justify-content:space-between;font-weight:700;">
-        <span>Estimated Total</span>
-        <span id="cart-total">R0</span>
+      <div class="drawer-items" id="bag-items"></div>
+      <div style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--forest);">
+          <span>Subtotal</span>
+          <span id="bag-total">R0</span>
+        </div>
+        <button type="button" class="btn-dark" id="checkout-btn">Proceed to Checkout</button>
       </div>
-      <button type="button" class="btn" id="demo-checkout-btn">Proceed to Secure Checkout</button>
     </div>
   </div>
 
   <script>
     (() => {
       'use strict';
-      const products = [
-        { id: 'marula', name: 'Marula Glow Serum', cat: 'serum', price: 420, art: 'art-1', desc: 'Cold-pressed Marula & vitamin C serum for overnight radiance.' },
-        { id: 'rooibos', name: 'Rooibos Calm Cleanser', cat: 'cleanser', price: 295, art: 'art-2', desc: 'Gentle pH-balanced gel cleanser infused with organic Cederberg Rooibos.' },
-        { id: 'kalahari', name: 'Kalahari Hydra Cream', cat: 'moisturiser', price: 380, art: 'art-3', desc: 'Lightweight daily barrier cream with melon seed oil & squalane.' },
-        { id: 'buchu', name: 'Buchu Clarifying Drops', cat: 'serum', price: 390, art: 'art-4', desc: 'Balancing botanical drops to calm blemishes and refine texture.' },
-        { id: 'baobab', name: 'Baobab Velvet Balm', cat: 'moisturiser', price: 350, art: 'art-5', desc: 'Deeply restorative night balm for dry, wind-exposed skin.' },
-        { id: 'aloe', name: 'Aloe Mist Toner', cat: 'cleanser', price: 240, art: 'art-6', desc: 'Refreshing Cape Aloe hydration mist for instant mid-day glow.' }
+      const items = [
+        { id: 'marula', name: 'Marula Glow Serum', cat: 'serum', vol: '30 ml', price: 420, pv: 'pv-1', vessel: 'v-amber', desc: 'Cold-pressed Marula & botanical vitamin C elixir for luminous evening repair.' },
+        { id: 'rooibos', name: 'Rooibos Calm Cleanser', cat: 'cleanser', vol: '120 ml', price: 295, pv: 'pv-2', vessel: 'v-sage', desc: 'Silky pH-balanced gel wash steeped with organic Cederberg Rooibos.' },
+        { id: 'kalahari', name: 'Kalahari Barrier Cream', cat: 'cream', vol: '50 ml', price: 380, pv: 'pv-3', vessel: 'v-cream', desc: 'Whipped daily moisturiser rich in melon seed oil and plant squalane.' },
+        { id: 'buchu', name: 'Buchu Clarifying Drops', cat: 'serum', vol: '30 ml', price: 390, pv: 'pv-4', vessel: 'v-sage', desc: 'Balancing botanical concentrate to soothe redness and refine pores.' },
+        { id: 'baobab', name: 'Baobab Velvet Balm', cat: 'cream', vol: '50 ml', price: 350, pv: 'pv-5', vessel: 'v-cream', desc: 'Restorative overnight cocooning balm for dry, sun-kissed skin.' },
+        { id: 'aloe', name: 'Cape Aloe Toning Mist', cat: 'cleanser', vol: '100 ml', price: 240, pv: 'pv-6', vessel: 'v-amber', desc: 'Fine hydrating mist that refreshes and preps skin before serums.' }
       ];
-      const cart = [];
-      let activeFilter = 'all';
-      const grid = document.getElementById('product-grid');
-      const countEl = document.getElementById('cart-count');
-      const itemsEl = document.getElementById('cart-items');
-      const totalEl = document.getElementById('cart-total');
-      const drawer = document.getElementById('cart-drawer');
-      const checkoutBtn = document.getElementById('demo-checkout-btn');
+      const bag = new Map();
+      let filter = 'all';
+      const grid = document.getElementById('catalog-grid');
+      const countEl = document.getElementById('bag-count');
+      const bagItemsEl = document.getElementById('bag-items');
+      const totalEl = document.getElementById('bag-total');
+      const drawer = document.getElementById('bag-drawer');
+      const checkoutBtn = document.getElementById('checkout-btn');
 
-      function clearNode(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+      function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
 
-      function renderProducts() {
-        clearNode(grid);
-        products.filter((p) => activeFilter === 'all' || p.cat === activeFilter).forEach((p) => {
-          const card = document.createElement('article');
-          card.className = 'card';
-          const art = document.createElement('div');
-          art.className = `card-art ${p.art}`;
-          art.textContent = p.cat.toUpperCase();
-          const body = document.createElement('div');
-          body.className = 'card-body';
-          const cat = document.createElement('span');
-          cat.className = 'card-cat';
-          cat.textContent = p.cat;
-          const h3 = document.createElement('h3');
-          h3.textContent = p.name;
-          const desc = document.createElement('p');
-          desc.textContent = p.desc;
-          const foot = document.createElement('div');
-          foot.className = 'card-foot';
-          const price = document.createElement('span');
-          price.className = 'price';
-          price.textContent = `R${p.price}`;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'add-btn';
-          btn.textContent = 'Add to Bag';
+      function renderCatalog() {
+        clear(grid);
+        items.filter((i) => filter === 'all' || i.cat === filter).forEach((item) => {
+          const card = document.createElement('article'); card.className = 'product';
+          const vis = document.createElement('div'); vis.className = `product-visual ${item.pv}`;
+          const vesselWrap = document.createElement('div'); vesselWrap.className = 'vessel';
+          const shape = document.createElement('div'); shape.className = `vessel-shape ${item.vessel}`;
+          vesselWrap.appendChild(shape);
+          const vol = document.createElement('span'); vol.className = 'vol-tag'; vol.textContent = item.vol;
+          vis.append(vesselWrap, vol);
+
+          const body = document.createElement('div'); body.className = 'product-body';
+          const cat = document.createElement('span'); cat.className = 'product-cat'; cat.textContent = item.cat;
+          const h3 = document.createElement('h3'); h3.textContent = item.name;
+          const p = document.createElement('p'); p.textContent = item.desc;
+          const foot = document.createElement('div'); foot.className = 'product-foot';
+          const price = document.createElement('span'); price.className = 'price'; price.textContent = `R${item.price}`;
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'add-btn'; btn.textContent = 'Add to Bag';
           btn.addEventListener('click', () => {
-            if (cart.length < 25) {
-              cart.push(p);
-              updateCart();
+            const current = bag.get(item.id) || { item, qty: 0 };
+            if (current.qty < 10) {
+              current.qty += 1;
+              bag.set(item.id, current);
+              renderBag();
+              btn.textContent = 'Added ✓';
+              window.setTimeout(() => { btn.textContent = 'Add to Bag'; }, 750);
             }
           });
           foot.append(price, btn);
-          body.append(cat, h3, desc, foot);
-          card.append(art, body);
+          body.append(cat, h3, p, foot);
+          card.append(vis, body);
           grid.appendChild(card);
         });
       }
 
-      function updateCart() {
-        countEl.textContent = String(cart.length);
-        clearNode(itemsEl);
-        let sum = 0;
-        if (cart.length === 0) {
-          const empty = document.createElement('p');
-          empty.textContent = 'Your bag is currently empty. Add botanicals from the shop to test the cart.';
-          itemsEl.appendChild(empty);
+      function renderBag() {
+        clear(bagItemsEl);
+        let totalQty = 0; let totalPrice = 0;
+        if (bag.size === 0) {
+          const msg = document.createElement('p');
+          msg.textContent = 'Your bag is empty. Add items from the collection to preview the shopping cart.';
+          bagItemsEl.appendChild(msg);
         } else {
-          cart.forEach((item) => {
-            sum += item.price;
-            const row = document.createElement('div');
-            row.className = 'cart-row';
-            const n = document.createElement('span'); n.textContent = item.name;
-            const p = document.createElement('strong'); p.textContent = `R${item.price}`;
-            row.append(n, p);
-            itemsEl.appendChild(row);
+          bag.forEach((entry, id) => {
+            totalQty += entry.qty;
+            totalPrice += entry.qty * entry.item.price;
+            const row = document.createElement('div'); row.className = 'bag-row';
+            const info = document.createElement('div');
+            const title = document.createElement('strong'); title.style.display = 'block'; title.textContent = entry.item.name;
+            const sub = document.createElement('span'); sub.textContent = `R${entry.item.price} each`;
+            info.append(title, sub);
+            const controls = document.createElement('div'); controls.className = 'qty-controls';
+            const minus = document.createElement('button'); minus.type = 'button'; minus.className = 'qty-btn'; minus.textContent = '−';
+            const qty = document.createElement('span'); qty.textContent = String(entry.qty);
+            const plus = document.createElement('button'); plus.type = 'button'; plus.className = 'qty-btn'; plus.textContent = '+';
+            minus.addEventListener('click', () => {
+              if (entry.qty <= 1) bag.delete(id); else entry.qty -= 1;
+              renderBag();
+            });
+            plus.addEventListener('click', () => {
+              if (entry.qty < 10) { entry.qty += 1; renderBag(); }
+            });
+            controls.append(minus, qty, plus);
+            row.append(info, controls);
+            bagItemsEl.appendChild(row);
           });
         }
-        totalEl.textContent = `R${sum}`;
+        countEl.textContent = String(totalQty);
+        totalEl.textContent = `R${totalPrice}`;
       }
 
       document.querySelectorAll('.filter-btn[data-filter]').forEach((b) => {
         b.addEventListener('click', () => {
-          activeFilter = b.getAttribute('data-filter') || 'all';
+          filter = b.getAttribute('data-filter') || 'all';
           document.querySelectorAll('.filter-btn[data-filter]').forEach((x) => x.classList.toggle('is-active', x === b));
-          renderProducts();
+          renderCatalog();
         });
       });
-
-      document.getElementById('open-cart-btn').addEventListener('click', () => drawer.classList.add('is-open'));
-      document.getElementById('close-cart-btn').addEventListener('click', () => drawer.classList.remove('is-open'));
+      document.getElementById('open-bag-btn').addEventListener('click', () => drawer.classList.add('is-open'));
+      document.getElementById('close-bag-btn').addEventListener('click', () => drawer.classList.remove('is-open'));
       drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.classList.remove('is-open'); });
       checkoutBtn.addEventListener('click', () => {
-        checkoutBtn.textContent = cart.length ? 'Demo Checkout Verified ✓' : 'Add an Item First';
+        checkoutBtn.textContent = bag.size ? 'Demo Order Preview Ready ✓' : 'Add an Item First';
       });
-
-      renderProducts();
-      updateCart();
+      renderCatalog();
+      renderBag();
     })();
   </script>
 </body>

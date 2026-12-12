@@ -1,50 +1,32 @@
-# Cloud code 22 — Websites for E-Commerce, Law Firms & Service Entities
+# Cloud Code 22
 
-**Cloud code 22** is a website company building tailored, atmospheric, security-first websites for e-commerce stores, law firms, and other service entities—delivered in **1 week**.
+Official website for **Cloud Code 22** — a South African website company crafting custom websites for **e-commerce stores**, **law firms**, and **service entities**, with an estimated **1-week delivery**.
 
-## Pricing & Services
+## Offerings & Pricing
 
-- **E-Commerce Websites**: **R1,500 – R2,000**
-- **Law Firm Websites**: **Negotiable upon conversation**
-- **Service Business & Entity Websites** (consultancies, clinics, accounting practices, agencies, etc.): **Negotiable upon conversation**
-- **Web Portals, Redesigns & Cloud Care**: **Negotiable upon conversation**
-- **Estimated Delivery**: **1 Week**
+- **E-Commerce Storefronts**: `R1,500 – R2,000`
+- **Law Firm Websites**: Negotiable upon conversation
+- **Service Business & Entity Websites**: Negotiable upon conversation
+- **Website Redesigns & Cloud Hosting**: Negotiable upon conversation
+- **Estimated Delivery**: `1 Week`
 
-## Project Inquiry Form
+## Project Structure
 
-Clients can submit project briefs directly on the website or via the standalone Google Form:
-- [Cloud code 22 Project Brief Form](https://docs.google.com/forms/d/e/1FAIpQLScnYktKF43mA5K2paIovrYMywywB4sgGbC9_NeNg1-ipTxyIg/viewform)
+- `index.html` — Main Cloud Code 22 landing page featuring a sunlit cloudscape hero, animated volumetric cloud canvas, billowing SVG cloud horizons, services & pricing, interactive scope planner, live industry mock-website slideshow, 1-week process, and embedded Google Form.
+- `styles.css` — Bespoke atmospheric cloud design system with cloud-sculpted surfaces, responsive layouts, and `prefers-reduced-motion` support.
+- `app.js` — Volumetric cloud canvas engine, scroll reveal transitions, scope planner, interactive mock-website slideshow, and scope copy helper.
+- `assets/` — Optimized bespoke imagery for the sunlit cloud hero and the three showcased industry websites (`cloud-sky.jpg`, `veloura-hero.jpg`, `ndebele-law-hero.jpg`, `meridian-advisory-hero.jpg`).
+- `demos/` — Full standalone mock website demos:
+  - `demos/veloura.html` — *Veloura Botanicals* (E-Commerce Storefront)
+  - `demos/ndebele-law.html` — *Ndebele & Partners* (Law Firm Website)
+  - `demos/meridian-advisory.html` — *Meridian Advisory* (Service Entity Website)
+- `create-google-form.gs` — Optional Google Apps Script helper for generating an inquiry form.
+- `SECURITY.md` — Internal engineering security notes (strict CSP, zero external page scripts, `textContent`-only DOM updates).
 
-## Key Features
-
-- **Volumetric Animated Cloud Presence**: Multi-layer HTML5 `<canvas>` cloud engine with pointer & scroll parallax, SVG cloud-bank dividers, automatic pause when hidden, and `prefers-reduced-motion` support.
-- **Interactive Mock Website Slideshow**: Real browser-framed mock websites under **Work**—**Veloura Botanicals** (E-Commerce), **Ndebele & Partners Attorneys** (Law Firm), and **Meridian Advisory** (Service Entity)—each with a full standalone interactive demo page under `demos/`.
-- **Interactive Scope Planner**: Configure website type (E-Commerce, Law Firm, Service Entity, Redesign & Hardening), scale, and modules with transparent pricing and **1 Week** estimated delivery.
-- **Security-First Architecture**: Interactive `SOURCE → TRANSFORMATION → TRUST BOUNDARY → SINK` visualizer, OWASP Top 10:2025 / ASVS / API Security Top 10 / MITRE ATT&CK / 8 Assessment Modes explorer, and live Security Posture inspector drawer.
-
-## Repository Structure
-
-```text
-├── index.html              # Semantic HTML5 markup with strict CSP
-├── styles.css              # Vanilla CSS design system & animations
-├── app.js                  # Volumetric cloud engine, slideshow & zero-innerHTML UI logic
-├── demos/
-│   ├── veloura.html        # Full mock E-Commerce website (Veloura Botanicals)
-│   ├── ndebele-law.html    # Full mock Law Firm website (Ndebele & Partners)
-│   └── meridian-advisory.html # Full mock Service Entity website (Meridian Advisory)
-├── SECURITY.md             # AppSec framework control mapping & header guide
-├── create-google-form.gs   # Google Apps Script used to generate the intake form
-└── README.md               # Project overview & deployment guide
-```
-
-## Running Locally or Deploying
-
-Because Cloud code 22 uses pure HTML, Vanilla CSS, and Vanilla JavaScript with zero build steps or external CDN scripts, you can deploy it directly to **GitHub Pages**, **Cloudflare Pages**, **Netlify**, **Vercel**, **AWS S3/CloudFront**, or any static web server.
-
-To preview locally:
+## Local Preview
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8000
 ```
 
-See [SECURITY.md](SECURITY.md) for recommended production HTTP response headers.
+Then open `http://localhost:8000`.

@@ -2,40 +2,13 @@
   'use strict';
 
   /* ========================================================================
-     1. Security Pipeline & Fail-Closed Utilities
-        Implements controls aligned with OWASP Top 10:2025, ASVS & API Top 10:
-        - Explicit SOURCE -> TRANSFORMATION -> TRUST BOUNDARY -> SINK discipline
-        - Zero innerHTML / eval / dynamic code execution
-        - Linear-time input normalization & allowlist validation (ReDoS-safe)
-        - Sliding-window rate limiter & race-condition submit lock
-        - PII-minimized audit log & centralized exception boundary
+     1. Safe DOM Helpers & Quiet Input Discipline
+        All DOM updates use textContent / createElement (zero innerHTML).
      ======================================================================== */
-  const MAX_LOG_ENTRIES = 18;
-  const auditEvents = [];
-
-  function recordAudit(eventCode, detail) {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const ss = String(now.getSeconds()).padStart(2, '0');
-    auditEvents.unshift({
-      time: `${hh}:${mm}:${ss}`,
-      code: String(eventCode),
-      detail: String(detail)
-    });
-    if (auditEvents.length > MAX_LOG_ENTRIES) {
-      auditEvents.length = MAX_LOG_ENTRIES;
-    }
-    renderAuditLog();
-  }
-
-  function safeExecute(label, fn, onError) {
+  function safeExecute(fn, onError) {
     try {
       return fn();
     } catch (_err) {
-      // OWASP Top 10:2025 — Mishandling of Exceptional Conditions:
-      // Fail closed without leaking internal stack traces or sensitive context.
-      recordAudit('ERR_HANDLED', `Contained exception in ${label}`);
       if (typeof onError === 'function') {
         onError();
       }
@@ -49,67 +22,10 @@
     }
   }
 
-  const SecurityPipeline = Object.freeze({
-    normalizeText(rawValue, maxLength) {
-      if (typeof rawValue !== 'string') return '';
-      // Strip ASCII control characters (excluding newline/tab for textareas) and enforce hard length bound
-      let cleaned = '';
-      const limit = Math.min(rawValue.length, maxLength * 2);
-      for (let i = 0; i < limit; i += 1) {
-        const code = rawValue.charCodeAt(i);
-        if (code === 10 || code === 9 || (code >= 32 && code !== 127)) {
-          cleaned += rawValue.charAt(i);
-        }
-      }
-      return cleaned.trim().slice(0, maxLength);
-    },
-
-    isValidName(value) {
-      if (value.length < 2 || value.length > 80) return false;
-      // Linear-time allowlist check (no nested quantifiers)
-      return /^[A-Za-z0-9 .,'-]{2,80}$/.test(value);
-    },
-
-    isValidEmail(value) {
-      if (value.length < 5 || value.length > 120) return false;
-      if (value.indexOf(' ') !== -1) return false;
-      const parts = value.split('@');
-      if (parts.length !== 2) return false;
-      const [localPart, domainPart] = parts;
-      if (!localPart || localPart.length > 64 || !domainPart || domainPart.length > 253) return false;
-      if (domainPart.indexOf('.') === -1 || domainPart.startsWith('.') || domainPart.endsWith('.')) return false;
-      return /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(localPart) &&
-             /^[A-Za-z0-9.-]+$/.test(domainPart) &&
-             domainPart.indexOf('..') === -1;
-    },
-
-    createRateLimiter(maxAttempts, windowMs) {
-      const timestamps = [];
-      return {
-        canAttempt() {
-          const cutoff = Date.now() - windowMs;
-          while (timestamps.length > 0 && timestamps[0] < cutoff) {
-            timestamps.shift();
-          }
-          return timestamps.length < maxAttempts;
-        },
-        recordAttempt() {
-          timestamps.push(Date.now());
-        },
-        remainingSeconds() {
-          if (timestamps.length === 0) return 0;
-          const oldest = timestamps[0];
-          const msLeft = Math.max(0, windowMs - (Date.now() - oldest));
-          return Math.ceil(msLeft / 1000);
-        }
-      };
-    }
-  });
-
   /* ========================================================================
-     2. Volumetric Atmospheric Cloudscape Engine (<canvas id="cloud-canvas">)
-        Smooth multi-layer sunlit cumulus & cirrus clouds with pointer parallax
-        and twilight adaptation over the Security section.
+     2. Volumetric Billowing Cloudscape Engine (<canvas id="cloud-canvas">)
+        Multi-layer sunlit cumulus & soft cirrus wisps drifting smoothly across
+        the sky with subtle pointer parallax.
      ======================================================================== */
   function initCloudCanvas() {
     const canvas = document.getElementById('cloud-canvas');
@@ -133,9 +49,9 @@
     function buildCloudField() {
       clouds.length = 0;
       const layerConfigs = [
-        { count: 6, depth: 0.25, speed: 0.09, minScale: 1.05, maxScale: 1.55, alpha: 0.42 },
-        { count: 7, depth: 0.55, speed: 0.17, minScale: 0.78, maxScale: 1.28, alpha: 0.58 },
-        { count: 5, depth: 0.9, speed: 0.27, minScale: 0.62, maxScale: 1.05, alpha: 0.48 }
+        { count: 6, depth: 0.22, speed: 0.11, minScale: 1.15, maxScale: 1.65, alpha: 0.42 },
+        { count: 8, depth: 0.52, speed: 0.2, minScale: 0.82, maxScale: 1.32, alpha: 0.56 },
+        { count: 6, depth: 0.88, speed: 0.31, minScale: 0.65, maxScale: 1.1, alpha: 0.44 }
       ];
 
       let seed = 22026;
@@ -147,22 +63,23 @@
       for (const layer of layerConfigs) {
         for (let i = 0; i < layer.count; i += 1) {
           const scale = layer.minScale + pseudoRand() * (layer.maxScale - layer.minScale);
-          const puffCount = 5 + Math.floor(pseudoRand() * 4);
+          const puffCount = 6 + Math.floor(pseudoRand() * 4);
           const puffs = [];
           for (let p = 0; p < puffCount; p += 1) {
-            const spread = (p / (puffCount - 1) - 0.5) * 190 * scale;
-            const arch = Math.cos(((p / (puffCount - 1)) - 0.5) * Math.PI) * 34 * scale;
+            const norm = p / (puffCount - 1) - 0.5;
+            const spread = norm * 210 * scale;
+            const arch = Math.cos(norm * Math.PI) * 42 * scale;
             puffs.push({
-              ox: spread + (pseudoRand() - 0.5) * 28 * scale,
-              oy: -arch + (pseudoRand() - 0.5) * 18 * scale,
-              r: (54 + pseudoRand() * 48) * scale
+              ox: spread + (pseudoRand() - 0.5) * 26 * scale,
+              oy: -arch + (pseudoRand() - 0.5) * 16 * scale,
+              r: (56 + pseudoRand() * 50) * scale
             });
           }
 
           clouds.push({
-            x: pseudoRand() * (width + 420) - 210,
-            y: (0.06 + pseudoRand() * 0.76) * height,
-            speed: layer.speed * (0.78 + pseudoRand() * 0.44),
+            x: pseudoRand() * (width + 460) - 230,
+            y: (0.04 + pseudoRand() * 0.82) * height,
+            speed: layer.speed * (0.78 + pseudoRand() * 0.45),
             depth: layer.depth,
             alpha: layer.alpha,
             puffs
@@ -192,10 +109,17 @@
         const puff = cloud.puffs[i];
         const px = cx + puff.ox;
         const py = cy + puff.oy;
-        const grad = ctx.createRadialGradient(px - puff.r * 0.16, py - puff.r * 0.24, puff.r * 0.08, px, py, puff.r);
+        const grad = ctx.createRadialGradient(
+          px - puff.r * 0.18,
+          py - puff.r * 0.28,
+          puff.r * 0.08,
+          px,
+          py,
+          puff.r
+        );
         grad.addColorStop(0, `rgba(255, 255, 255, ${cloud.alpha})`);
-        grad.addColorStop(0.55, `rgba(241, 248, 255, ${cloud.alpha * 0.62})`);
-        grad.addColorStop(1, 'rgba(220, 238, 252, 0)');
+        grad.addColorStop(0.55, `rgba(241, 249, 255, ${cloud.alpha * 0.6})`);
+        grad.addColorStop(1, 'rgba(214, 236, 253, 0)');
 
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -209,16 +133,16 @@
 
       smoothX += (pointerX - smoothX) * 0.04;
       smoothY += (pointerY - smoothY) * 0.04;
-      const parallaxX = (smoothX - 0.5) * -36;
+      const parallaxX = (smoothX - 0.5) * -38;
       const scrollRatio = Math.min(window.scrollY / Math.max(height, 1), 3);
-      const parallaxY = (smoothY - 0.5) * -18 - scrollRatio * 22;
+      const parallaxY = (smoothY - 0.5) * -18 - scrollRatio * 20;
 
       for (let i = 0; i < clouds.length; i += 1) {
         const cloud = clouds[i];
         if (advance) {
           cloud.x += cloud.speed;
-          if (cloud.x - 280 > width) {
-            cloud.x = -280;
+          if (cloud.x - 300 > width) {
+            cloud.x = -300;
           }
         }
         drawCloud(cloud, parallaxX, parallaxY);
@@ -234,7 +158,7 @@
       rafId = window.requestAnimationFrame(tick);
     }
 
-    window.addEventListener('resize', () => safeExecute('cloud-resize', resize), { passive: true });
+    window.addEventListener('resize', () => safeExecute(resize), { passive: true });
     window.addEventListener('pointermove', (e) => {
       if (width > 0 && height > 0) {
         pointerX = e.clientX / width;
@@ -253,755 +177,408 @@
     if (!prefersReducedMotion) {
       rafId = window.requestAnimationFrame(tick);
     }
-    recordAudit('CLOUD_ENGINE', prefersReducedMotion ? 'Static cloudscape (reduced motion)' : 'Live volumetric clouds initialized');
   }
 
   /* ========================================================================
-     3. Navigation, Scroll Progress & Reveal Choreography
+     3. Navigation, Mobile Drawer, Scroll Progress & Reveal Motion
      ======================================================================== */
   function initNavigationAndMotion() {
     const header = document.getElementById('site-header');
     const progressEl = document.getElementById('scroll-progress');
-    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const navLinks = Array.from(document.querySelectorAll('.nav-links a[data-nav]'));
+    const sections = ['services', 'estimator', 'work', 'process']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
 
-    function updateScrollState() {
-      const scrollTop = window.scrollY || 0;
+    function setMobileOpen(isOpen) {
+      if (!toggleBtn || !mobileDrawer) return;
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileDrawer.classList.toggle('is-open', isOpen);
+    }
+
+    if (toggleBtn && mobileDrawer) {
+      toggleBtn.addEventListener('click', () => {
+        const currentlyOpen = mobileDrawer.classList.contains('is-open');
+        setMobileOpen(!currentlyOpen);
+      });
+
+      mobileDrawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileOpen(false));
+      });
+    }
+
+    function onScroll() {
+      const y = window.scrollY || 0;
       if (header) {
-        header.classList.toggle('is-scrolled', scrollTop > 24);
+        header.classList.toggle('is-scrolled', y > 24);
       }
       if (progressEl) {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
-        progressEl.style.width = `${pct.toFixed(2)}%`;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(Math.max(y / docHeight, 0), 1) : 0;
+        progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
-    }
 
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-    updateScrollState();
-
-    if (mobileToggle && mobileDrawer) {
-      mobileToggle.addEventListener('click', () => {
-        const open = !mobileDrawer.classList.contains('is-open');
-        mobileDrawer.classList.toggle('is-open', open);
-        mobileToggle.setAttribute('aria-expanded', String(open));
-      });
-
-      const mobileLinks = mobileDrawer.querySelectorAll('.mobile-nav-link');
-      mobileLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileDrawer.classList.remove('is-open');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-        });
+      let activeId = '';
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 160 && rect.bottom >= 140) {
+          activeId = sec.id;
+          break;
+        }
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('data-nav') === activeId);
       });
     }
 
-    // Immediately reveal hash-targeted section when arriving via anchor link (e.g., #work)
-    if (window.location.hash && window.location.hash.length > 1) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Immediately reveal target section if arriving via a hash link (e.g., ../index.html#work)
+    if (window.location.hash) {
       const targetId = window.location.hash.slice(1);
-      const hashTarget = document.getElementById(targetId);
-      if (hashTarget) {
-        hashTarget.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        if (targetEl.classList.contains('reveal')) {
+          targetEl.classList.add('is-visible');
+        }
+        targetEl.querySelectorAll('.reveal').forEach((node) => node.classList.add('is-visible'));
       }
     }
 
-    // Active nav highlight & staggered reveal
+    const revealNodes = Array.from(document.querySelectorAll('.reveal'));
     if ('IntersectionObserver' in window) {
-      const revealEls = document.querySelectorAll('.reveal:not(.is-visible)');
-      const revealObserver = new IntersectionObserver((entries, observer) => {
+      const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+      }, { rootMargin: '0px 0px -48px 0px', threshold: 0.08 });
 
-      revealEls.forEach((el) => revealObserver.observe(el));
-
-      const sections = document.querySelectorAll('section[id]');
-      const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('data-nav') === id);
-          });
-        });
-      }, { rootMargin: '-35% 0px -55% 0px' });
-
-      sections.forEach((sec) => navObserver.observe(sec));
+      revealNodes.forEach((node) => {
+        if (!node.classList.contains('is-visible')) {
+          observer.observe(node);
+        }
+      });
     } else {
-      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      revealNodes.forEach((node) => node.classList.add('is-visible'));
+    }
+
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
     }
   }
 
   /* ========================================================================
-     4. Interactive Scope & Build Estimator
+     4. Interactive Build Scope Planner (Synced with Contact Copy Helper)
      ======================================================================== */
-  function initScopeEstimator() {
-    const typeMeta = Object.create(null);
-    typeMeta.ecommerce = {
+  const SCOPE_STATE = {
+    type: 'ecommerce',
+    size: 'essential',
+    features: new Set()
+  };
+
+  const TYPE_CONFIG = Object.freeze({
+    ecommerce: {
       label: 'E-Commerce Website',
-      priceDisplay: 'R1,500 – R2,000',
-      priceNote: 'Transparent fixed range for Cloud code 22 e-commerce websites depending on store scale.',
-      deliverables: [
-        'Custom responsive storefront & product catalog UI',
-        'Server-verified cart, pricing & promo code engine',
-        'Tokenized payment gateway & webhook verification'
+      tag: 'E-Commerce Build',
+      price: 'R1,500 – R2,000',
+      delivery: '1 Week',
+      note: 'Tailored e-commerce storefront with responsive product catalog, smooth cart experience, and launch support within 1 week.',
+      included: [
+        'Custom responsive desktop & mobile storefront',
+        'Product catalog, categories & shopping bag',
+        'Checkout & order notification setup'
       ]
-    };
-    typeMeta.lawfirm = {
+    },
+    lawfirm: {
       label: 'Law Firm Website',
-      priceDisplay: 'Negotiable',
-      priceNote: 'Pricing for law firm websites is negotiable upon conversation.',
-      deliverables: [
-        'Practice area architecture & attorney profile directory',
-        'Confidential consultation intake & client trust design',
-        'POPIA-conscious, hardened contact & document workflows'
+      tag: 'Legal Practice Build',
+      price: 'Negotiable',
+      delivery: '1 Week',
+      note: 'Dignified law firm website priced upon conversation—built around your practice areas, director profiles, and confidential client intake.',
+      included: [
+        'Dedicated practice area pages & attorney profiles',
+        'Confidential consultation callback form',
+        'Refined editorial typography & mobile responsiveness'
       ]
-    };
-    typeMeta.services = {
+    },
+    service: {
       label: 'Service Entity Website',
-      priceDisplay: 'Negotiable',
-      priceNote: 'Pricing for service businesses & entities is negotiable upon conversation.',
-      deliverables: [
-        'Tailored service showcase & booking or inquiry flows',
-        'Technical SEO, semantic structure & Core Web Vitals',
-        'Responsive design system with smooth animations'
+      tag: 'Service Business Build',
+      price: 'Negotiable',
+      delivery: '1 Week',
+      note: 'Custom website for consultancies, accounting firms, clinics, and service companies—priced upon conversation and delivered in 1 week.',
+      included: [
+        'Service showcase tailored to your industry',
+        'Quote request, booking & WhatsApp links',
+        'Clear client trust highlights & fast mobile pages'
       ]
-    };
-    typeMeta.redesign = {
-      label: 'Redesign & Security Hardening',
-      priceDisplay: 'Negotiable',
-      priceNote: 'Pricing for redesigns & security hardening is negotiable upon conversation.',
-      deliverables: [
-        'Modern UI overhaul with smooth micro-interactions',
-        'Secure code review & OWASP Top 10:2025 remediation',
-        'Strict CSP, supply chain cleanup & speed optimization'
+    },
+    redesign: {
+      label: 'Website Redesign',
+      tag: 'Website Refresh',
+      price: 'Negotiable',
+      delivery: '1 Week',
+      note: 'Transform an existing website into a modern, cloud-inspired experience—priced upon conversation with 1-week turnaround.',
+      included: [
+        'Fresh visual layout & smooth interactions',
+        'Mobile optimization & speed improvements',
+        'Clean launch on your existing domain'
       ]
-    };
-
-    const scaleLabels = Object.create(null);
-    scaleLabels.launch = { label: 'Launch' };
-    scaleLabels.growth = { label: 'Growth' };
-    scaleLabels.enterprise = { label: 'Scale / Custom' };
-
-    const addonLabels = Object.create(null);
-    addonLabels.appsec = 'OWASP ASVS & Threat Model Verification';
-    addonLabels.payments = 'Online Payments & Booking Sync';
-    addonLabels.motion = 'Bespoke Scroll & Canvas Motion Choreography';
-    addonLabels.cloud = 'Cloud Hosting & Hardened CI/CD Setup';
-
-    const state = {
-      type: 'ecommerce',
-      scale: 'growth',
-      addons: new Set(['appsec', 'payments'])
-    };
-
-    const typeButtons = Array.from(document.querySelectorAll('[data-est-type]'));
-    const scaleButtons = Array.from(document.querySelectorAll('[data-est-scale]'));
-    const addonButtons = Array.from(document.querySelectorAll('[data-addon]'));
-    const priceDisplayEl = document.getElementById('est-price');
-    const priceNoteEl = document.getElementById('est-price-note');
-    const timelineEl = document.getElementById('est-timeline');
-    const summaryNoteEl = document.getElementById('est-summary-note');
-    const deliverablesEl = document.getElementById('est-deliverables-list');
-    const applyBtn = document.getElementById('apply-scope-btn');
-
-    function renderEstimate() {
-      const t = typeMeta[state.type];
-      const s = scaleLabels[state.scale];
-      if (!t || !s) return;
-
-      if (priceDisplayEl) {
-        priceDisplayEl.textContent = t.priceDisplay;
-      }
-      if (priceNoteEl) {
-        priceNoteEl.textContent = t.priceNote;
-      }
-      if (timelineEl) {
-        timelineEl.textContent = '1 Week';
-      }
-      if (summaryNoteEl) {
-        summaryNoteEl.textContent = `${s.label} ${t.label} configured with ${state.addons.size} engineering module${state.addons.size === 1 ? '' : 's'}.`;
-      }
-      if (deliverablesEl) {
-        clearChildren(deliverablesEl);
-        const items = [...t.deliverables];
-        state.addons.forEach((key) => {
-          if (Object.prototype.hasOwnProperty.call(addonLabels, key)) {
-            items.push(addonLabels[key]);
-          }
-        });
-        items.forEach((text) => {
-          const li = document.createElement('li');
-          const marker = document.createElement('span');
-          marker.textContent = '✓';
-          const span = document.createElement('span');
-          span.textContent = text;
-          li.appendChild(marker);
-          li.appendChild(span);
-          deliverablesEl.appendChild(li);
-        });
-      }
     }
+  });
 
-    typeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-est-type');
-        if (!val || !Object.prototype.hasOwnProperty.call(typeMeta, val)) return;
-        state.type = val;
-        typeButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-        renderEstimate();
-      });
-    });
+  const SIZE_LABELS = Object.freeze({
+    essential: 'Essential (1–5 Pages)',
+    growth: 'Growth (6–12 Pages)',
+    flagship: 'Flagship (Custom Scope)'
+  });
 
-    scaleButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-est-scale');
-        if (!val || !Object.prototype.hasOwnProperty.call(scaleLabels, val)) return;
-        state.scale = val;
-        scaleButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-        renderEstimate();
-      });
-    });
-
-    addonButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-addon');
-        if (!key || !Object.prototype.hasOwnProperty.call(addonLabels, key)) return;
-        if (state.addons.has(key)) {
-          state.addons.delete(key);
-          btn.setAttribute('aria-pressed', 'false');
-        } else {
-          state.addons.add(key);
-          btn.setAttribute('aria-pressed', 'true');
-        }
-        renderEstimate();
-      });
-    });
-
-    if (applyBtn) {
-      applyBtn.addEventListener('click', () => {
-        const banner = document.getElementById('scope-copy-banner');
-        const bannerSummary = document.getElementById('scope-banner-summary');
-        const copyBtn = document.getElementById('copy-scope-btn');
-        const contactSection = document.getElementById('contact');
-        const chosenAddons = Array.from(state.addons).map((k) => addonLabels[k]).join(', ');
-        const priceGuide = state.type === 'ecommerce' ? 'R1,500 – R2,000' : 'Negotiable upon conversation';
-        const summaryText = SecurityPipeline.normalizeText(
-          `${scaleLabels[state.scale].label} ${typeMeta[state.type].label} (${priceGuide} · Est. Delivery: 1 Week) · Modules: ${chosenAddons || 'Core Security & Build'}.`,
-          600
-        );
-
-        if (bannerSummary) {
-          bannerSummary.textContent = summaryText;
-        }
-        if (banner) {
-          banner.classList.add('is-visible');
-        }
-        if (copyBtn) {
-          copyBtn.dataset.scopeText = summaryText;
-          copyBtn.textContent = 'Copy Scope';
-        }
-        recordAudit('SCOPE_APPLIED', `Prepared ${state.type}/${state.scale} brief for Google Form`);
-        if (contactSection) {
-          contactSection.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    }
-
-    renderEstimate();
+  function buildScopeSummaryString() {
+    const cfg = TYPE_CONFIG[SCOPE_STATE.type] || TYPE_CONFIG.ecommerce;
+    const sizeLabel = SIZE_LABELS[SCOPE_STATE.size] || SIZE_LABELS.essential;
+    const featuresArr = Array.from(SCOPE_STATE.features);
+    const extras = featuresArr.length > 0 ? ` | Add-ons: ${featuresArr.join(', ')}` : '';
+    return `Website Type: ${cfg.label} | Size: ${sizeLabel} | Estimate: ${cfg.price} | Delivery: ${cfg.delivery}${extras}`;
   }
 
-  /* ========================================================================
-     6. Security-First Architecture Interactive Inspector
-        Directly reflects the 4 AppSec Framework screenshots:
-        SOURCE -> TRANSFORMATION -> TRUST BOUNDARY -> SINK
-     ======================================================================== */
-  function initSecurityExplorer() {
-    const scenarios = Object.create(null);
-    scenarios.checkout = {
-      source: {
-        name: 'Cart & Checkout Payload',
-        summary: 'Client quantities, promo codes & shipping form data',
-        controlTitle: 'Input Validation & Business Logic Integrity',
-        controlDesc: 'Client-supplied prices and discounts are never trusted. Quantities, SKUs, and promo codes pass strict allowlist schema validation before entering checkout logic.',
-        standards: ['OWASP Top 10:2025', 'CWE-20', 'Business Logic']
-      },
-      transform: {
-        name: 'Server Price Recalculation',
-        summary: 'Canonical catalog lookup & atomic totals',
-        controlTitle: 'Mass Assignment & Tampering Prevention',
-        controlDesc: 'Only allowlisted checkout fields are projected into order drafts. All line-item pricing, tax, and shipping totals are recalculated authoritatively on the server.',
-        standards: ['OWASP API6', 'OWASP ASVS', 'NIST SSDF']
-      },
-      boundary: {
-        name: 'Idempotency & Auth Gate',
-        summary: 'Race-condition lock, rate limit & token check',
-        controlTitle: 'Race Conditions, Rate Limiting & Payment Isolation',
-        controlDesc: 'Idempotency keys prevent double-charge or coupon race conditions, per-account throttling curbs card-testing bots, and raw PAN data stays isolated at tokenized PSPs.',
-        standards: ['OWASP API4', 'CWE-362', 'MITRE ATT&CK']
-      },
-      sink: {
-        name: 'Order Ledger & Receipt UI',
-        summary: 'Parameterized SQL write & encoded DOM output',
-        controlTitle: 'Injection Defense & Fail-Closed Exception Handling',
-        controlDesc: 'Database writes use strict parameterized queries, receipts render via context-safe encoding, and unexpected payment errors fail closed without exposing stack traces.',
-        standards: ['OWASP Top 10:2025', 'CWE-89', 'CWE-79']
-      }
-    };
+  function updateScopeUI() {
+    const cfg = TYPE_CONFIG[SCOPE_STATE.type] || TYPE_CONFIG.ecommerce;
+    const tagEl = document.getElementById('est-summary-tag');
+    const priceEl = document.getElementById('est-price-output');
+    const deliveryEl = document.getElementById('est-delivery-output');
+    const noteEl = document.getElementById('est-scope-note');
+    const listEl = document.getElementById('est-included-list');
+    const copyTextEl = document.getElementById('scope-copy-text');
 
-    scenarios.auth = {
-      source: {
-        name: 'Login & OAuth 2.0 Callback',
-        summary: 'OIDC authorization code, PKCE verifier & state',
-        controlTitle: 'Authentication & Enumeration Resistance',
-        controlDesc: 'Uniform error messaging and timing consistency prevent account enumeration, while OAuth 2.0 flows enforce PKCE and cryptographically random state parameters.',
-        standards: ['OAuth 2.0 / OIDC', 'OWASP ASVS', 'CWE-287']
-      },
-      transform: {
-        name: 'Token Verification & Scoping',
-        summary: 'Signature, audience, issuer & expiry validation',
-        controlTitle: 'Session & Token Management Hygiene',
-        controlDesc: 'Short-lived signed tokens are validated for strict issuer, audience, and algorithm allowlists; session identifiers rotate on login and privilege changes.',
-        standards: ['OWASP API2', 'Microsoft SDL', 'CWE-613']
-      },
-      boundary: {
-        name: 'Object & Function Auth (BOLA)',
-        summary: 'Per-request ownership & role policy enforcement',
-        controlTitle: 'BOLA / BFLA Defense at Every Endpoint',
-        controlDesc: 'Every order, invoice, or admin action verifies both function-level role permissions and object-level ownership—never inferring authorization from UI visibility.',
-        standards: ['OWASP API1', 'OWASP API5', 'CWE-639']
-      },
-      sink: {
-        name: 'HttpOnly Cookie & Audit Stream',
-        summary: 'Secure session store & PII-redacted telemetry',
-        controlTitle: 'Cryptography, Secrets & Safe Logging',
-        controlDesc: 'Session cookies enforce HttpOnly, Secure, and SameSite flags; signing secrets live in managed cloud vaults; security logs capture anomalies without storing passwords or tokens.',
-        standards: ['OWASP ASVS', 'NIST SSDF', 'CWE-532']
-      }
-    };
+    if (tagEl) tagEl.textContent = cfg.tag;
+    if (priceEl) priceEl.textContent = cfg.price;
+    if (deliveryEl) deliveryEl.textContent = cfg.delivery;
+    if (noteEl) noteEl.textContent = cfg.note;
 
-    scenarios.api = {
-      source: {
-        name: 'Search, Filters & Webhooks',
-        summary: 'Query parameters, pagination & callback URLs',
-        controlTitle: 'Untrusted API Input & Resource Bounds',
-        controlDesc: 'Pagination limits, filter keys, and sort fields are strictly allowlisted and bounded to eliminate injection vectors and resource exhaustion queries.',
-        standards: ['OWASP API4', 'OWASP API8', 'CWE-400']
-      },
-      transform: {
-        name: 'Typed DTO & Query Builder',
-        summary: 'Structured serialization & strict field projection',
-        controlTitle: 'Safe Deserialization & Excessive Data Prevention',
-        controlDesc: 'API serializers return explicit minimal DTOs rather than raw ORM models, preventing excessive data exposure and unsafe deserialization attacks.',
-        standards: ['OWASP API3', 'CWE-502', 'CWE-200']
-      },
-      boundary: {
-        name: 'SSRF & Egress Policy Guard',
-        summary: 'Domain allowlist & private-IP blocklist',
-        controlTitle: 'SSRF & Cloud Metadata Protection',
-        controlDesc: 'Outbound webhook or image-fetch services enforce DNS/IP allowlists and block link-local metadata endpoints across AWS, Azure, and GCP environments.',
-        standards: ['OWASP API7', 'Cloud Security', 'CWE-918']
-      },
-      sink: {
-        name: 'Edge Cache & Client Render',
-        summary: 'Cache-key isolation & strict CSP headers',
-        controlTitle: 'Supply Chain & Browser Execution Hardening',
-        controlDesc: 'Pinned dependencies, strict Content Security Policy, and safe text-node DOM rendering ensure API responses cannot trigger cross-site scripting or supply chain compromise.',
-        standards: ['OWASP Top 10:2025', 'CSP Level 3', 'CWE-79']
-      }
-    };
-
-    scenarios.uploads = {
-      source: {
-        name: 'Product Media & Brief Files',
-        summary: 'Multipart uploads from merchants or clients',
-        controlTitle: 'File Size, Count & Content-Type Limits',
-        controlDesc: 'Strict byte quotas, per-user upload rate limits, and extension allowlists stop resource exhaustion and executable payload uploads at the ingress layer.',
-        standards: ['OWASP ASVS', 'CWE-434', 'CWE-400']
-      },
-      transform: {
-        name: 'Magic-Byte Inspection & Re-Encode',
-        summary: 'Strip EXIF metadata & re-encode safe rasters',
-        controlTitle: 'Polyglot & Embedded Script Neutralization',
-        controlDesc: 'Files are verified by binary signature rather than filename alone, stripped of sensitive EXIF location metadata, and re-encoded into clean web formats.',
-        standards: ['OWASP SCP', 'CWE-434', 'CAPEC']
-      },
-      boundary: {
-        name: 'Path Isolation & Signed URLs',
-        summary: 'UUID object keys outside web root',
-        controlTitle: 'File Handling & Path Traversal Defense',
-        controlDesc: 'User-provided filenames are never concatenated into filesystem paths; assets receive opaque UUID keys in isolated object storage with least-privilege IAM.',
-        standards: ['CWE-22', 'Cloud Security', 'IAM Least Privilege']
-      },
-      sink: {
-        name: 'Isolated CDN Delivery',
-        summary: 'Separate asset origin & nosniff headers',
-        controlTitle: 'Safe Static Asset Delivery',
-        controlDesc: 'Uploaded media is served from a dedicated cookieless origin with X-Content-Type-Options: nosniff and Content-Disposition safeguards.',
-        standards: ['OWASP ASVS', 'Microsoft SDL', 'CVSS / EPSS']
-      }
-    };
-
-    let activeScenario = 'checkout';
-    let activeNode = 'source';
-
-    const scenarioBtns = Array.from(document.querySelectorAll('.scenario-btn[data-scenario]'));
-    const nodeBtns = Array.from(document.querySelectorAll('.pipeline-node[data-node]'));
-    const detailTitle = document.getElementById('detail-control-title');
-    const detailDesc = document.getElementById('detail-control-desc');
-    const detailStandards = document.getElementById('detail-standards');
-
-    function renderPipeline() {
-      const s = scenarios[activeScenario];
-      if (!s) return;
-
-      const keys = ['source', 'transform', 'boundary', 'sink'];
-      keys.forEach((k) => {
-        const nameEl = document.getElementById(`node-${k}-name`);
-        const sumEl = document.getElementById(`node-${k}-summary`);
-        if (nameEl) nameEl.textContent = s[k].name;
-        if (sumEl) sumEl.textContent = s[k].summary;
+    if (listEl) {
+      clearChildren(listEl);
+      const items = [...cfg.included, ...Array.from(SCOPE_STATE.features)];
+      items.forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        listEl.appendChild(li);
       });
-
-      nodeBtns.forEach((btn) => {
-        btn.classList.toggle('is-selected', btn.getAttribute('data-node') === activeNode);
-      });
-
-      const nodeData = s[activeNode];
-      if (nodeData) {
-        if (detailTitle) detailTitle.textContent = `Active Control — ${nodeData.controlTitle}`;
-        if (detailDesc) detailDesc.textContent = nodeData.controlDesc;
-        if (detailStandards) {
-          clearChildren(detailStandards);
-          nodeData.standards.forEach((std) => {
-            const tag = document.createElement('span');
-            tag.className = 'std-tag';
-            tag.textContent = std;
-            detailStandards.appendChild(tag);
-          });
-        }
-      }
     }
 
-    scenarioBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-scenario');
-        if (!key || !Object.prototype.hasOwnProperty.call(scenarios, key)) return;
-        activeScenario = key;
-        scenarioBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        renderPipeline();
-      });
-    });
-
-    nodeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nodeKey = btn.getAttribute('data-node');
-        if (!nodeKey) return;
-        activeNode = nodeKey;
-        renderPipeline();
-      });
-    });
-
-    // Security Standards / Controls / Modes Tab Switcher
-    const secTabs = Array.from(document.querySelectorAll('.sec-tab-btn[data-sec-tab]'));
-    const secPanels = Array.from(document.querySelectorAll('.sec-tab-panel'));
-
-    secTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const targetId = tab.getAttribute('data-sec-tab');
-        secTabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        secPanels.forEach((panel) => {
-          panel.classList.toggle('is-active', panel.id === targetId);
-        });
-      });
-    });
-
-    renderPipeline();
+    if (copyTextEl) {
+      copyTextEl.textContent = buildScopeSummaryString();
+    }
   }
 
-  /* ========================================================================
-     7. Live Google Form Scope Copy Helper
-     ======================================================================== */
-  function initContactForm() {
-    const copyBtn = document.getElementById('copy-scope-btn');
-    const gformIframe = document.getElementById('cloud22-google-form');
+  function initScopeEstimator() {
+    const typeGroup = document.getElementById('estimator-type-group');
+    const sizeGroup = document.getElementById('estimator-size-group');
+    const featGroup = document.getElementById('estimator-features-group');
 
-    if (gformIframe) {
-      gformIframe.addEventListener('load', () => {
-        recordAudit('GFORM_LOADED', 'Sandboxed Google Form frame ready');
+    if (typeGroup) {
+      typeGroup.querySelectorAll('button[data-est-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-est-type');
+          if (!val || !TYPE_CONFIG[val]) return;
+          SCOPE_STATE.type = val;
+          typeGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('is-active', b === btn));
+          updateScopeUI();
+        });
       });
     }
 
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        safeExecute('copy-scope', () => {
-          const text = SecurityPipeline.normalizeText(copyBtn.dataset.scopeText || '', 600);
-          if (!text) return;
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            navigator.clipboard.writeText(text).then(() => {
-              copyBtn.textContent = 'Copied ✓';
-              recordAudit('SCOPE_COPIED', 'Sanitized scope copied for Google Form');
-            }).catch(() => {
-              copyBtn.textContent = 'Select & Copy';
-            });
+    if (sizeGroup) {
+      sizeGroup.querySelectorAll('button[data-est-size]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-est-size');
+          if (!val || !SIZE_LABELS[val]) return;
+          SCOPE_STATE.size = val;
+          sizeGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('is-active', b === btn));
+          updateScopeUI();
+        });
+      });
+    }
+
+    if (featGroup) {
+      featGroup.querySelectorAll('button[data-est-feature]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-est-feature');
+          if (!val) return;
+          if (SCOPE_STATE.features.has(val)) {
+            SCOPE_STATE.features.delete(val);
+            btn.classList.remove('is-active');
           } else {
-            copyBtn.textContent = 'Ready to Copy';
+            SCOPE_STATE.features.add(val);
+            btn.classList.add('is-active');
           }
+          updateScopeUI();
         });
       });
     }
+
+    updateScopeUI();
   }
 
   /* ========================================================================
-     8. Live Security Posture Inspector Drawer
+     5. Interactive Mock Website Slideshow (No Fake Non-Working URLs)
      ======================================================================== */
-  function renderAuditLog() {
-    const logContainer = document.getElementById('security-audit-log');
-    if (!logContainer) return;
-    clearChildren(logContainer);
+  function initWorkSlideshow() {
+    const slides = Array.from(document.querySelectorAll('.work-slide'));
+    const tabs = Array.from(document.querySelectorAll('.work-tab-card[data-slide-target]'));
+    if (slides.length === 0) return;
 
-    auditEvents.forEach((entry) => {
-      const row = document.createElement('div');
-      row.className = 'audit-entry';
+    const conceptLabel = document.getElementById('chrome-concept-label');
+    const counterEl = document.getElementById('slide-counter');
+    const chromeDemoLink = document.getElementById('chrome-open-demo-link');
+    const fullDemoBtn = document.getElementById('work-full-demo-btn');
+    const captionTitle = document.getElementById('work-caption-title');
+    const captionDesc = document.getElementById('work-caption-desc');
+    const requestSimilarBtn = document.getElementById('work-request-similar-btn');
+    const prevBtn = document.getElementById('slide-prev-btn');
+    const nextBtn = document.getElementById('slide-next-btn');
 
-      const timeSpan = document.createElement('span');
-      timeSpan.className = 'audit-time';
-      timeSpan.textContent = `[${entry.time}]`;
-
-      const msgSpan = document.createElement('span');
-      msgSpan.textContent = `${entry.code}: ${entry.detail}`;
-
-      row.appendChild(timeSpan);
-      row.appendChild(msgSpan);
-      logContainer.appendChild(row);
-    });
-  }
-
-  function initSecurityDrawer() {
-    const backdrop = document.getElementById('security-drawer-backdrop');
-    const openBtn1 = document.getElementById('open-security-drawer-btn');
-    const openBtn2 = document.getElementById('inspect-live-posture-btn');
-    const closeBtn = document.getElementById('close-security-drawer-btn');
-    const checklistEl = document.getElementById('posture-checklist');
-
-    const externalScripts = Array.from(document.querySelectorAll('script[src]')).filter((s) => {
-      const src = s.getAttribute('src') || '';
-      return src.startsWith('http://') || src.startsWith('https://') || src.startsWith('//');
-    }).length;
-
-    const postureChecks = [
+    const SLIDE_META = [
       {
-        title: 'Strict Content Security Policy (CSP)',
-        status: 'ACTIVE',
-        desc: "Enforces default-src 'none', script-src 'self', style-src 'self', and frame-src restricted solely to https://docs.google.com."
+        concept: 'Concept Preview · E-Commerce Storefront',
+        demoHref: 'demos/veloura.html',
+        title: 'Veloura Botanicals — E-Commerce Website (R1,500 – R2,000)',
+        desc: 'Editorial skincare storefront featuring bespoke photography, category filters, and an interactive ZAR bag drawer.',
+        estType: 'ecommerce'
       },
       {
-        title: 'Zero Third-Party Script Supply Chain',
-        status: `${externalScripts} EXTERNAL`,
-        desc: 'Mitigates OWASP Top 10:2025 Software Supply Chain Failures by bundling zero external CDN scripts or trackers.'
+        concept: 'Concept Preview · Law Firm Website',
+        demoHref: 'demos/ndebele-law.html',
+        title: 'Ndebele & Partners — Law Firm Website (Negotiable)',
+        desc: 'Chambers-inspired attorneys website with Sandton boardroom imagery, Roman-numeral practice areas, and consultation intake.',
+        estType: 'lawfirm'
       },
       {
-        title: 'XSS-Safe DOM Output Encoding',
-        status: 'VERIFIED',
-        desc: 'All dynamic views, estimator items, security traces, and scope banners render via textContent — zero innerHTML sinks.'
-      },
-      {
-        title: 'Sandboxed Google Form Isolation',
-        status: 'ENFORCED',
-        desc: 'Embedded Cloud code 22 inquiry form runs inside a sandboxed iframe with no-referrer policy and rel="noopener noreferrer" links.'
-      },
-      {
-        title: 'Fail-Closed Exception & PII Hygiene',
-        status: 'ACTIVE',
-        desc: 'Centralized exception wrapper suppresses internal traces; session audit log strictly excludes personal data.'
+        concept: 'Concept Preview · Advisory & Service Entity',
+        demoHref: 'demos/meridian-advisory.html',
+        title: 'Meridian Advisory — Service Entity Website (Negotiable)',
+        desc: 'Swiss-editorial accounting and advisory website featuring architectural photography, KPI bands, and interactive division tabs.',
+        estType: 'service'
       }
     ];
 
-    if (checklistEl) {
-      clearChildren(checklistEl);
-      postureChecks.forEach((item) => {
-        const li = document.createElement('li');
-        li.className = 'posture-item';
+    let currentIndex = 0;
 
-        const top = document.createElement('div');
-        top.className = 'posture-item-top';
+    function showSlide(nextIdx) {
+      currentIndex = (nextIdx + slides.length) % slides.length;
+      const meta = SLIDE_META[currentIndex] || SLIDE_META[0];
 
-        const title = document.createElement('strong');
-        title.textContent = item.title;
-
-        const badge = document.createElement('span');
-        badge.className = 'posture-status';
-        badge.textContent = item.status;
-
-        const desc = document.createElement('p');
-        desc.textContent = item.desc;
-
-        top.appendChild(title);
-        top.appendChild(badge);
-        li.appendChild(top);
-        li.appendChild(desc);
-        checklistEl.appendChild(li);
-      });
-    }
-
-    function openDrawer() {
-      if (!backdrop) return;
-      backdrop.classList.add('is-open');
-      recordAudit('POSTURE_OPEN', 'Live site security inspector viewed');
-      if (closeBtn) closeBtn.focus();
-    }
-
-    function closeDrawer() {
-      if (!backdrop) return;
-      backdrop.classList.remove('is-open');
-    }
-
-    if (openBtn1) openBtn1.addEventListener('click', openDrawer);
-    if (openBtn2) openBtn2.addEventListener('click', openDrawer);
-    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-    if (backdrop) {
-      backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) closeDrawer();
-      });
-    }
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && backdrop && backdrop.classList.contains('is-open')) {
-        closeDrawer();
-      }
-    });
-  }
-
-  /* ========================================================================
-     8. Interactive Mock Website Slideshow (Selected Work)
-     ======================================================================== */
-  function initWorkSlideshow() {
-    const slides = Array.from(document.querySelectorAll('.work-slide[data-slide-index]'));
-    const cards = Array.from(document.querySelectorAll('.work-card[data-work-select]'));
-    const prevBtn = document.getElementById('work-prev-btn');
-    const nextBtn = document.getElementById('work-next-btn');
-    const counterEl = document.getElementById('work-slide-counter');
-    const urlTextEl = document.getElementById('browser-url-text');
-    const launchBtn = document.getElementById('browser-launch-btn');
-    const stageEl = document.getElementById('work-slideshow');
-
-    if (slides.length === 0) return;
-
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let activeIdx = 0;
-    let timerId = null;
-    let isPaused = false;
-
-    function goToSlide(index) {
-      activeIdx = ((index % slides.length) + slides.length) % slides.length;
       slides.forEach((slide, i) => {
-        slide.classList.toggle('is-active', i === activeIdx);
+        slide.classList.toggle('is-active', i === currentIndex);
       });
-      cards.forEach((card, i) => {
-        const active = i === activeIdx;
-        card.classList.toggle('is-active', active);
-        card.setAttribute('aria-selected', String(active));
+
+      tabs.forEach((tab, i) => {
+        const active = i === currentIndex;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
       });
-      const current = slides[activeIdx];
-      if (counterEl) {
-        counterEl.textContent = `${activeIdx + 1} / ${slides.length}`;
-      }
-      if (urlTextEl && current) {
-        urlTextEl.textContent = current.getAttribute('data-url') || '';
-      }
-      if (launchBtn && current) {
-        const demoHref = current.getAttribute('data-demo');
-        if (demoHref) {
-          launchBtn.setAttribute('href', demoHref);
-        }
-      }
-    }
 
-    function stopAuto() {
-      if (timerId !== null) {
-        window.clearInterval(timerId);
-        timerId = null;
-      }
-    }
-
-    function startAuto() {
-      if (prefersReducedMotion || isPaused) return;
-      stopAuto();
-      timerId = window.setInterval(() => {
-        if (!document.hidden && !isPaused) {
-          goToSlide(activeIdx + 1);
-        }
-      }, 6500);
+      if (conceptLabel) conceptLabel.textContent = meta.concept;
+      if (counterEl) counterEl.textContent = `0${currentIndex + 1} / 0${slides.length}`;
+      if (chromeDemoLink) chromeDemoLink.setAttribute('href', meta.demoHref);
+      if (fullDemoBtn) fullDemoBtn.setAttribute('href', meta.demoHref);
+      if (captionTitle) captionTitle.textContent = meta.title;
+      if (captionDesc) captionDesc.textContent = meta.desc;
     }
 
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        goToSlide(activeIdx - 1);
-        startAuto();
-      });
+      prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
     }
+
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        goToSlide(activeIdx + 1);
-        startAuto();
-      });
+      nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
     }
-    cards.forEach((card) => {
-      card.addEventListener('click', () => {
-        const idx = Number.parseInt(card.getAttribute('data-work-select') || '0', 10);
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.getAttribute('data-slide-target'));
         if (!Number.isNaN(idx)) {
-          goToSlide(idx);
-          startAuto();
+          showSlide(idx);
         }
       });
     });
 
-    if (stageEl) {
-      stageEl.addEventListener('mouseenter', () => { isPaused = true; });
-      stageEl.addEventListener('mouseleave', () => { isPaused = false; startAuto(); });
-      stageEl.addEventListener('focusin', () => { isPaused = true; });
-      stageEl.addEventListener('focusout', () => { isPaused = false; startAuto(); });
+    if (requestSimilarBtn) {
+      requestSimilarBtn.addEventListener('click', () => {
+        const meta = SLIDE_META[currentIndex];
+        if (meta && TYPE_CONFIG[meta.estType]) {
+          SCOPE_STATE.type = meta.estType;
+          const typeGroup = document.getElementById('estimator-type-group');
+          if (typeGroup) {
+            typeGroup.querySelectorAll('button[data-est-type]').forEach((b) => {
+              b.classList.toggle('is-active', b.getAttribute('data-est-type') === meta.estType);
+            });
+          }
+          updateScopeUI();
+        }
+      });
     }
 
-    // Interactive mini bag inside Veloura Botanicals slide
-    const mockBagCount = document.getElementById('mock-veloura-count');
-    let velouraItems = 2;
-    document.querySelectorAll('.mock-veloura-add[data-mock-add]').forEach((btn) => {
+    // Live interactive "+ Add" buttons inside Slide 1 (Veloura Botanicals)
+    let bagCount = 0;
+    const bagCounter = document.getElementById('mv-bag-counter');
+    document.querySelectorAll('.mv-add-btn[data-mv-add]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (velouraItems < 20) {
-          velouraItems += 1;
-          if (mockBagCount) mockBagCount.textContent = String(velouraItems);
-          btn.textContent = 'Added ✓';
-          window.setTimeout(() => { btn.textContent = '+ Add'; }, 900);
+        bagCount += 1;
+        if (bagCounter) {
+          bagCounter.textContent = `Bag (${bagCount})`;
         }
+        btn.classList.add('is-added');
+        btn.textContent = 'Added ✓';
+        window.setTimeout(() => {
+          btn.classList.remove('is-added');
+          btn.textContent = '+ Add';
+        }, 1200);
       });
     });
 
-    goToSlide(0);
-    startAuto();
+    showSlide(0);
+  }
+
+  /* ========================================================================
+     6. Contact Copy-Scope Helper
+     ======================================================================== */
+  function initContactHelpers() {
+    const copyBtn = document.getElementById('copy-scope-btn');
+    const feedbackEl = document.getElementById('copy-feedback');
+    if (!copyBtn) return;
+
+    copyBtn.addEventListener('click', () => {
+      const summary = buildScopeSummaryString();
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(summary).then(() => {
+          if (feedbackEl) feedbackEl.textContent = 'Copied! Paste into the Google Form.';
+          window.setTimeout(() => {
+            if (feedbackEl) feedbackEl.textContent = '';
+          }, 3200);
+        }).catch(() => {
+          if (feedbackEl) feedbackEl.textContent = 'Select and copy the scope text above.';
+        });
+      } else if (feedbackEl) {
+        feedbackEl.textContent = 'Select and copy the scope text above.';
+      }
+    });
   }
 
   /* ========================================================================
      Bootstrap
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
-    safeExecute('bootstrap', () => {
-      recordAudit('BOOT_OK', 'Strict CSP & zero-dependency runtime ready');
-      initCloudCanvas();
-      initNavigationAndMotion();
-      initScopeEstimator();
-      initWorkSlideshow();
-      initSecurityExplorer();
-      initContactForm();
-      initSecurityDrawer();
-    });
+    safeExecute(initCloudCanvas);
+    safeExecute(initNavigationAndMotion);
+    safeExecute(initScopeEstimator);
+    safeExecute(initWorkSlideshow);
+    safeExecute(initContactHelpers);
   });
 })();

@@ -4,124 +4,152 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
-  <title>Ndebele &amp; Partners Attorneys — Law Firm Demo by Cloud Code 22</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1826'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23c29d5b' font-size='16' font-family='Georgia,serif'%3EN%3C/text%3E%3C/svg%3E">
+  <title>Ndebele &amp; Partners Inc. — Law Firm Demo | Cloud Code 22</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101b29'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23c6a363' font-size='16' font-family='Georgia,serif'%3EN%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --navy-950: #0d1826;
-      --navy-900: #142336;
-      --navy-800: #1d314a;
-      --gold: #b89454;
-      --gold-soft: #f5efe2;
-      --ivory: #fbfaf7;
-      --ink: #162231;
-      --muted: #526173;
-      --border: rgba(20, 35, 54, 0.12);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+      --navy: #101b29;
+      --navy-mid: #1a2a3e;
+      --gold: #c6a363;
+      --parchment: #faf8f4;
+      --paper: #ffffff;
+      --ink: #17212d;
+      --muted: #586575;
+      --line: rgba(16, 27, 41, 0.12);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--font-sans); background: var(--ivory); color: var(--ink); line-height: 1.65; }
+    body { margin: 0; font-family: var(--sans); background: var(--parchment); color: var(--ink); line-height: 1.65; }
     a { color: inherit; text-decoration: none; }
-    .demo-banner {
-      background: #0a121d; color: #dbe7f4; padding: 10px 20px; font-size: 0.82rem;
+    img { display: block; max-width: 100%; }
+    .demo-bar {
+      background: #0b1420; color: #e2edf8; padding: 9px 22px; font-size: 0.8rem;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .demo-banner a { color: #56ccf2; font-weight: 600; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    header { background: var(--navy-950); color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 74px; }
-    .logo { font-family: var(--font-serif); font-size: 1.25rem; letter-spacing: 0.06em; font-weight: 600; }
-    .logo span { color: var(--gold); }
-    .nav-links { display: flex; gap: 22px; font-size: 0.88rem; color: #c7d4e2; }
-    .nav-links a:hover { color: #fff; }
-    .btn { display: inline-block; padding: 11px 22px; border-radius: 6px; font-weight: 600; font-size: 0.88rem; border: 0; cursor: pointer; }
-    .btn-gold { background: var(--gold); color: var(--navy-950); }
-    .btn-navy { background: var(--navy-900); color: #fff; }
-    .hero { background: linear-gradient(155deg, var(--navy-950), var(--navy-800)); color: #f4f7fb; padding: 72px 0 68px; }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
-    .kicker { font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
-    h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.1; margin: 14px 0 18px; font-weight: 500; }
-    .hero p { color: #c5d3e3; margin: 0 0 28px; max-width: 540px; }
-    .cred-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 26px; display: grid; gap: 16px; }
-    .cred-box strong { font-family: var(--font-serif); font-size: 1.15rem; display: block; color: var(--gold); }
-    .cred-box span { font-size: 0.86rem; color: #d3dfec; }
-    section.block { padding: 60px 0; }
-    h2 { font-family: var(--font-serif); font-size: 2rem; margin: 0 0 12px; color: var(--navy-950); font-weight: 600; }
-    .lead { color: var(--muted); margin: 0 0 32px; max-width: 620px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .practice-card {
-      background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--gold);
-      border-radius: 10px; padding: 24px;
-    }
-    .practice-card h3 { font-family: var(--font-serif); margin: 0 0 10px; font-size: 1.2rem; color: var(--navy-950); }
-    .practice-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
-    .partners { background: var(--gold-soft); border-block: 1px solid var(--border); }
-    .partner-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
-    .partner-role { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 700; }
-    .partner-card h3 { margin: 6px 0 8px; font-family: var(--font-serif); font-size: 1.15rem; }
-    .partner-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
-    .consult-card { max-width: 680px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 30px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--navy-900); }
-    input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 6px; font: inherit; font-size: 0.9rem; }
-    textarea { min-height: 92px; margin-bottom: 14px; }
-    .status { margin-top: 12px; font-size: 0.88rem; font-weight: 600; color: #196444; }
-    footer { background: var(--navy-950); color: #b5c5d8; padding: 34px 0; font-size: 0.84rem; }
+    .demo-bar a { color: #8fd3ff; font-weight: 600; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+    .jurisdiction { background: var(--navy); color: #b9c8d8; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .jurisdiction .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 16px; }
+    .brand { font-family: var(--serif); font-size: 1.32rem; letter-spacing: 0.12em; color: var(--navy); font-weight: 600; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.86rem; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--navy); }
+    .btn { display: inline-block; padding: 11px 24px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.04em; border: 0; cursor: pointer; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .hero { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; background: var(--navy); color: #fff; }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42; }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(95deg, rgba(16, 27, 41, 0.94) 0%, rgba(16, 27, 41, 0.78) 54%, rgba(16, 27, 41, 0.35) 100%); }
+    .hero-inner { position: relative; z-index: 1; padding: 72px 0; max-width: 650px; }
+    .gold-rule { width: 52px; height: 2px; background: var(--gold); margin-bottom: 20px; }
+    .kicker { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    h1 { font-family: var(--serif); font-size: clamp(2.25rem, 4.4vw, 3.55rem); line-height: 1.1; font-weight: 400; margin: 14px 0 20px; }
+    .hero p { color: #d0dce9; font-size: 1.02rem; margin: 0 0 30px; }
+    .metrics-bar { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric { padding: 26px 20px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric strong { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--navy); font-weight: 500; }
+    .metric span { font-size: 0.8rem; color: var(--muted); }
+    section.block { padding: 70px 0; }
+    .section-tag { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    h2 { font-family: var(--serif); font-size: 2.15rem; font-weight: 400; color: var(--navy); margin: 8px 0 12px; }
+    .lead { color: var(--muted); max-width: 600px; margin: 0 0 36px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .practice { background: var(--paper); border: 1px solid var(--line); padding: 30px 26px; border-top: 2px solid var(--gold); }
+    .roman { font-family: var(--serif); font-size: 0.9rem; color: var(--gold); display: block; margin-bottom: 10px; }
+    .practice h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; margin: 0 0 10px; color: var(--navy); }
+    .practice p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .partners { background: #f2ede3; border-block: 1px solid var(--line); }
+    .partner { background: var(--paper); border: 1px solid var(--line); padding: 26px; }
+    .partner-init { width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: var(--gold); font-family: var(--serif); display: grid; place-items: center; font-size: 1.1rem; margin-bottom: 14px; }
+    .partner small { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 700; }
+    .partner h3 { font-family: var(--serif); margin: 6px 0 8px; font-size: 1.24rem; color: var(--navy); font-weight: 500; }
+    .partner p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .consult-wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: start; }
+    .office-box { background: var(--navy); color: #d6e1ee; padding: 32px; border-radius: 6px; display: grid; gap: 18px; }
+    .office-box strong { display: block; color: var(--gold); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
+    .consult-form { background: var(--paper); border: 1px solid var(--line); padding: 32px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 4px; font: inherit; font-size: 0.9rem; background: var(--parchment); }
+    textarea { min-height: 98px; margin-bottom: 16px; }
+    .status { margin-top: 12px; font-size: 0.88rem; font-weight: 600; color: #1b6342; }
+    footer { background: var(--navy); color: #aebfce; padding: 36px 0; font-size: 0.84rem; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-    @media (max-width: 820px) { .hero-grid, .grid-3, .form-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media (max-width: 860px) { .metrics-grid, .grid-3, .consult-wrap, .row-2 { grid-template-columns: 1fr; } .metric { border-right: 0; border-bottom: 1px solid var(--line); } .nav-links { display: none; } }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    <span><strong>Cloud Code 22 Mock Law Firm Website</strong> — Example legal practice site (Negotiable · 1-Week Delivery)</span>
-    <a href="../index.html#work">← Back to Cloud Code 22</a>
+  <div class="demo-bar">
+    <span><strong>Cloud Code 22 · Concept Law Firm Website</strong> — Pricing Negotiable · 1-Week Delivery</span>
+    <a href="../index.html#work">← Return to Cloud Code 22</a>
+  </div>
+  <div class="jurisdiction">
+    <div class="wrap">
+      <span>Admitted Attorneys, Conveyancers &amp; Notaries · High Court of South Africa</span>
+      <span>Sandton · Pretoria</span>
+    </div>
   </div>
 
   <header>
     <div class="wrap nav">
-      <a href="#top" class="logo">NDEBELE <span>&amp;</span> PARTNERS</a>
-      <nav class="nav-links" aria-label="Law firm navigation">
+      <a href="#top" class="brand">NDEBELE <span>&amp;</span> PARTNERS</a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="#practice">Practice Areas</a>
-        <a href="#partners">Partners</a>
+        <a href="#partners">Directors</a>
         <a href="#consult">Consultation</a>
       </nav>
-      <a href="#consult" class="btn btn-gold">Book Consultation</a>
+      <a href="#consult" class="btn btn-navy">Book Consultation</a>
     </div>
   </header>
 
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="kicker">Attorneys · Conveyancers · Notaries · Johannesburg &amp; Pretoria</span>
-        <h1>Decisive legal counsel for commercial and constitutional matters.</h1>
-        <p>Representing enterprises, institutions, and private clients across South Africa with precision, discretion, and partner-led advocacy.</p>
-        <a href="#consult" class="btn btn-gold">Request Confidential Consultation</a>
-      </div>
-      <div class="cred-box">
-        <div><strong>LPC Registered Practice</strong><span>Admitted attorneys of the High Court of South Africa.</span></div>
-        <div><strong>POPIA-Conscious Intake</strong><span>Confidential client enquiries handled with strict privacy standards.</span></div>
-        <div><strong>24-Hour Partner Review</strong><span>Direct response from a senior practice lead.</span></div>
+    <img class="hero-bg" src="../assets/ndebele-law-hero.jpg" alt="Ndebele and Partners executive boardroom overlooking Johannesburg skyline">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="gold-rule"></div>
+        <span class="kicker">Corporate · Commercial Litigation · Conveyancing</span>
+        <h1>Principled counsel for South Africa’s most decisive legal matters.</h1>
+        <p>We advise boards, financial institutions, property developers, and private clients with measured judgement, courtroom precision, and director-led accountability.</p>
+        <a href="#consult" class="btn btn-gold">Schedule Confidential Consultation</a>
       </div>
     </div>
   </section>
 
+  <div class="metrics-bar">
+    <div class="wrap metrics-grid">
+      <div class="metric"><strong>18+ Years</strong><span>High Court litigation &amp; advisory</span></div>
+      <div class="metric"><strong>2 Chambers</strong><span>Sandton Central &amp; Brooklyn, Pretoria</span></div>
+      <div class="metric"><strong>24 Hours</strong><span>Senior director response target</span></div>
+      <div class="metric"><strong>LPC</strong><span>Registered South African legal practice</span></div>
+    </div>
+  </div>
+
   <section class="block" id="practice">
     <div class="wrap">
-      <h2>Practice Areas</h2>
-      <p class="lead">Focused legal teams structured around commercial clarity and strong courtroom representation.</p>
+      <span class="section-tag">Areas of Practice</span>
+      <h2>Focused legal representation across three core divisions.</h2>
+      <p class="lead">Every instruction is led directly by an admitted director who remains accountable from initial advice through resolution.</p>
       <div class="grid-3">
-        <article class="practice-card">
-          <h3>Corporate &amp; Commercial Law</h3>
-          <p>Shareholder agreements, mergers &amp; acquisitions, B-BBEE structuring, and regulatory governance for South African enterprises.</p>
+        <article class="practice">
+          <span class="roman">I.</span>
+          <h3>Corporate &amp; Commercial</h3>
+          <p>Mergers and acquisitions, shareholder agreements, commercial contracts, B-BBEE transactions, and board governance across Southern Africa.</p>
         </article>
-        <article class="practice-card">
+        <article class="practice">
+          <span class="roman">II.</span>
           <h3>Commercial Litigation</h3>
-          <p>High Court dispute resolution, arbitrations, urgent interdicts, and contractual recovery handled with strategic rigour.</p>
+          <p>High Court trials, urgent interdicts, commercial arbitrations, constitutional reviews, and complex contractual dispute resolution.</p>
         </article>
-        <article class="practice-card">
+        <article class="practice">
+          <span class="roman">III.</span>
           <h3>Property &amp; Conveyancing</h3>
-          <p>Commercial developments, residential transfers, bond registrations, and notarial lease drafting across Gauteng.</p>
+          <p>Commercial developments, residential transfers, mortgage bond registrations, sectional title openings, and notarial leases.</p>
         </article>
       </div>
     </div>
@@ -129,40 +157,52 @@
 
   <section class="block partners" id="partners">
     <div class="wrap">
-      <h2>Senior Partners</h2>
-      <p class="lead">Experienced practitioners committed to clear communication and measurable outcomes.</p>
+      <span class="section-tag">Leadership</span>
+      <h2>Practice Directors</h2>
+      <p class="lead">Experienced South African practitioners combining commercial fluency with courtroom discipline.</p>
       <div class="grid-3">
-        <article class="partner-card">
-          <span class="partner-role">Managing Partner · LLB</span>
-          <h3>Adv. Thabo Ndebele</h3>
-          <p>18 years leading commercial litigation, corporate restructuring, and High Court appeals.</p>
+        <article class="partner">
+          <div class="partner-init">TN</div>
+          <small>Managing Director · LLB (Wits)</small>
+          <h3>Thabo Ndebele</h3>
+          <p>Heads commercial litigation and High Court appeals with 18 years representing corporate and public-sector clients.</p>
         </article>
-        <article class="partner-card">
-          <span class="partner-role">Director · Conveyancing</span>
+        <article class="partner">
+          <div class="partner-init">LM</div>
+          <small>Director · Conveyancer &amp; Notary</small>
           <h3>Lerato Mokoena</h3>
-          <p>Specialist in commercial property transfers, sectional title schemes, and notarial practice.</p>
+          <p>Leads residential and commercial property transfers, developer registrations, and notarial deeds across Gauteng.</p>
         </article>
-        <article class="partner-card">
-          <span class="partner-role">Director · Corporate &amp; POPIA</span>
+        <article class="partner">
+          <div class="partner-init">DV</div>
+          <small>Director · Corporate &amp; M&amp;A</small>
           <h3>Daniel van der Merwe</h3>
-          <p>Advises boards on M&amp;A transactions, data protection compliance, and employment law.</p>
+          <p>Advises executive teams on corporate restructuring, regulatory compliance, and cross-border commercial transactions.</p>
         </article>
       </div>
     </div>
   </section>
 
   <section class="block" id="consult">
-    <div class="wrap">
-      <h2>Confidential Consultation Request</h2>
-      <p class="lead">Submit a brief outline of your matter. No sensitive case documents should be sent before conflict checks clear.</p>
-      <form class="consult-card" id="law-consult-form">
-        <div class="form-grid">
-          <div><label for="law-name">Full Name</label><input id="law-name" type="text" required maxlength="80" placeholder="Sipho Dlamini"></div>
-          <div><label for="law-area">Practice Area</label><select id="law-area"><option>Corporate &amp; Commercial</option><option>Commercial Litigation</option><option>Property &amp; Conveyancing</option><option>Employment &amp; Compliance</option></select></div>
+    <div class="wrap consult-wrap">
+      <div>
+        <span class="section-tag">Enquiries</span>
+        <h2>Request a Confidential Consultation</h2>
+        <p class="lead">Share a brief summary of your legal matter so we can connect you with the appropriate practice director.</p>
+        <div class="office-box">
+          <div><strong>Sandton Chambers</strong><span>Rivonia Road, Sandton Central, Johannesburg</span></div>
+          <div><strong>Pretoria Office</strong><span>Brooklyn Bridge Office Park, Pretoria</span></div>
+          <div><strong>Consultation Hours</strong><span>Monday – Friday · 08:00 to 17:00 SAST</span></div>
         </div>
-        <label for="law-summary">Brief Matter Overview</label>
-        <textarea id="law-summary" required maxlength="400" placeholder="Outline your consultation topic and preferred time..."></textarea>
-        <button type="submit" class="btn btn-navy">Request Callback</button>
+      </div>
+      <form class="consult-form" id="law-form">
+        <div class="row-2">
+          <div><label for="law-name">Full Name</label><input id="law-name" type="text" required maxlength="80" placeholder="Sipho Dlamini"></div>
+          <div><label for="law-area">Practice Division</label><select id="law-area"><option>Corporate &amp; Commercial</option><option>Commercial Litigation</option><option>Property &amp; Conveyancing</option><option>Employment &amp; Regulatory</option></select></div>
+        </div>
+        <label for="law-notes">Brief Overview of Matter</label>
+        <textarea id="law-notes" required maxlength="400" placeholder="Provide a short summary and your preferred callback time..."></textarea>
+        <button type="submit" class="btn btn-navy">Submit Consultation Request</button>
         <p class="status" id="law-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -170,23 +210,23 @@
 
   <footer>
     <div class="wrap">
-      <span>&copy; 2026 Ndebele &amp; Partners Attorneys · Mock Law Firm Website</span>
-      <span>Built by Cloud Code 22 · Sandton &amp; Pretoria</span>
+      <span>&copy; 2026 Ndebele &amp; Partners Inc. · Concept Law Firm Demo</span>
+      <span>Designed &amp; built by Cloud Code 22</span>
     </div>
   </footer>
 
   <script>
     (() => {
       'use strict';
-      const form = document.getElementById('law-consult-form');
+      const form = document.getElementById('law-form');
       const status = document.getElementById('law-status');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = (document.getElementById('law-name').value || '').trim().slice(0, 80);
         const area = document.getElementById('law-area').value;
         status.textContent = name
-          ? `Demo received for ${name} (${area}). A senior partner responds within 24 hours.`
-          : 'Please enter your name to test the consultation request.';
+          ? `Consultation preview submitted for ${name} (${area}). A practice director will respond within 24 hours.`
+          : 'Please enter your name to preview the consultation request.';
       });
     })();
   </script>
